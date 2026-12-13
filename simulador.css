@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#faf7f1;color:#36251c;font:14px/1.4 system-ui,sans-serif}
+header,header div,form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{flex-wrap:wrap;gap:0 8px;background:#284632;color:#fffdf3;font-size:13px;font-weight:600;padding:2px max(12px,calc((100% - 1160px)/2))}
+iframe{display:block;width:100%;flex:1;min-height:0;border:0}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0 6px;min-height:40px;display:inline-grid;place-items:center;text-decoration:underline;text-underline-offset:3px}
+button[aria-pressed=true]{color:#ffdfa5}
+dialog{color:inherit;border:1px solid #ddcebd;border-radius:16px;background:#fffefa;max-width:min(90%,400px);padding:24px}
+dialog::backdrop{background:#3b2e2180}
+dialog h2{margin:0}
+form{justify-content:end}
+form button{font-weight:600}
+form button:last-child{background:#284632;color:white;border-radius:8px;padding:8px 14px;text-decoration:none}
+@media(max-width:600px){
+  header{font-size:12px;justify-content:center;padding-top:5px}
+  header span{text-align:center;width:100%}
+  header div{gap:16px}
+  header button,header a{min-height:34px}
+}

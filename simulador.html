@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Experimente o Balaio</title>
+  <link rel="stylesheet" href="simulador.css">
+  <script defer src="simulador.js"></script>
+</head>
+<body>
+  <header>
+    <span>Demo · Use só dados fictícios</span>
+    <div>
+      <button id="network" type="button" aria-pressed="false">Simular sem sinal</button>
+      <button id="reset" type="button">Recomeçar</button>
+      <a href="./index.html">Sair</a>
+    </div>
+  </header>
+  <noscript>Ative o JavaScript para usar o simulador.</noscript>
+  <iframe title="Balaio com dados fictícios" allow="geolocation 'none'; camera 'none'; microphone 'none'"></iframe>
+  <dialog aria-labelledby="question">
+    <h2 id="question">Recomeçar a demonstração?</h2>
+    <p>Os exemplos iniciais voltarão e os seus lançamentos simulados serão descartados.</p>
+    <form method="dialog"><button value="cancel">Cancelar</button><button value="reset">Recomeçar</button></form>
+  </dialog>
+</body>
+</html>

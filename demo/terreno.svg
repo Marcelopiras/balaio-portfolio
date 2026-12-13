@@ -1,0 +1,11 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="sulcos" width="8" height="8" patternUnits="userSpaceOnUse">
+    <path d="M0 8 8 0 M-1 1 1-1 M7 9 9 7" stroke="#dce6a2" opacity=".27" stroke-width="3"/>
+  </pattern>
+</defs>
+<rect width="256" height="256" fill="#657b4e"/>
+<path d="M0 52Q64 60 144 120T256 176V256H0Z" fill="#526f46"/>
+<path d="M0 171 116 0H0Z" fill="#799553"/>
+<rect width="256" height="256" fill="url(#sulcos)"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 620" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#f2cf9f"/><stop offset="1" stop-color="#b47741"/></linearGradient><linearGradient id="earth" x2="0" y2="1"><stop stop-color="#a66b37"/><stop offset="1" stop-color="#563014"/></linearGradient></defs>
+<path fill="#f1c99b" d="M0 180 Q180 95 420 195 T830 218 T1230 163 T1620 170 T1920 175 V620 H0Z"/>
+<path fill="#d6a471" d="M0 285 Q260 204 545 306 T1120 295 T1560 260 T1920 270 V620 H0Z"/>
+<path fill="#b47842" d="M0 350 Q250 270 575 368 T1150 354 T1920 340 V620 H0Z"/>
+<path fill="url(#earth)" d="M0 432 Q430 350 820 450 T1460 435 T1920 392 V620 H0Z"/>
+<g fill="none" stroke="#653615" stroke-width="33" opacity=".87"><path d="M-180 705 Q340 390 1990 381"/><path d="M100 740 Q530 443 1980 399"/><path d="M480 760 Q790 464 1980 414"/><path d="M870 780 Q1050 485 1990 432"/><path d="M1280 750 Q1360 493 1980 451"/><path d="M1615 740 Q1630 502 1990 478"/></g>
+<g transform="translate(1530 220) scale(1.7)" fill="#59351F"><path d="M-5 105Q0 65-5 25H5Q2 74 13 105Z"/><path d="M0 60Q-50 61-54 24Q-57-2-26-12Q-22-44 7-35Q35-59 57-25Q86-14 67 15Q77 47 41 53Q19 69 0 60Z"/></g>
+</svg>

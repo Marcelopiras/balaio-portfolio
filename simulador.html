@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Experimente o Balaio</title>
   <link rel="stylesheet" href="simulador.css">
+  <link rel="stylesheet" href="estatisticas.css">
+  <script defer src="estatisticas.js"></script>
   <script defer src="simulador.js?v=20261214r2"></script>
 </head>
 <body>
   <header>
-    <span>Demo · Use só dados fictícios</span>
+    <span>Demo · Use só dados fictícios <button type="button" id="cookies" hidden>Cookies</button></span>
     <div>
       <button id="network" type="button" aria-pressed="false">Simular sem sinal</button>
       <button id="reset" type="button">Recomeçar</button>

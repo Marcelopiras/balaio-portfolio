@@ -29,6 +29,14 @@ O dia da simulação é 11/12/2026. A semana começa com 28 balaios em 15 lança
 
 O JavaScript compilado enviado ao navegador é inspecionável. Os fontes do projeto privado, o backend, os mapas privados de produtores e as credenciais não fazem parte do pacote. Os arquivos compilados e as capturas representam uma versão específica do app e precisam ser renovados quando a interface mudar.
 
+## Estatísticas de uso
+
+No GitHub Pages, **Aceitar** permite que o Google Analytics 4 use cookies para medir visitas e tempo de navegação. **Recusar** mantém a navegação disponível sem carregar a tag. Para rever a escolha, use **Cookies** no rodapé do portfólio ou no topo do simulador. A preferência fica neste navegador. Se o armazenamento estiver indisponível, a escolha só vale para a página aberta.
+
+O evento `abrir_simulador` indica uma abertura da página do simulador, inclusive por link direto ou recarga. O evento `experimentar_balaio` identifica chegadas até 30 segundos após o clique em **Experimentar o Balaio**, quando o navegador permite guardar a indicação na sessão. Esses eventos não comprovam que alguém concluiu um lançamento. A demonstração dentro do iframe não recebe a tag. A configuração usa a URL sem parâmetros ou fragmentos e somente a origem da referência.
+
+O identificador de medição é público. Para consultar relatórios, é preciso ter acesso à propriedade no Google Analytics. Não há painel público nem credenciais de consulta neste repositório.
+
 ## Verificação local em 13/12/2026
 
 No Chromium, foram exercitados os cinco destinos do menu em 320, 390, 768 e 1280 pixels. Também foram testados cadastro, presença, diária, vale, pagamento simulado, colheita sem sinal, atualização do relatório, reinício, ampliação das capturas e consulta aos talhões. A resolução dos caminhos na subpasta `/balaio-portfolio/` foi verificada com respostas locais. Essa verificação não cobre o site publicado nem homologa o aplicativo de produção.

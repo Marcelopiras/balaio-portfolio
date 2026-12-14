@@ -6,7 +6,14 @@ O Balaio Sustentável é uma evolução planejada para acompanhar indicadores so
 
 ## Demonstração do portfólio
 
-Abra `index.html` e escolha **Experimentar o Balaio**. A página `simulador.html` carrega a interface compilada em `demo/`. Os sete exemplos em `telas/` foram capturados nessa interface em 13/12/2026. Use a mesma estrutura de pastas ao copiar o site.
+Abra `index.html` e escolha **Experimentar o Balaio**. A página `simulador.html` carrega a interface compilada em `demo/`. As dez capturas em `telas/` são de 13 e 14/12/2026. Use a mesma estrutura de pastas ao copiar o site.
+
+### Novidades de 14/12/2026
+
+- [Colheita por voz](simulador.html#voz). Escolha **Lançar por voz → Simular ditado**. Revise a frase de exemplo, confirme e salve. O simulador não usa o microfone. No aplicativo, o piloto de voz depende de internet e navegador compatível.
+- [Mão de obra por talhão](simulador.html#talhoes). Confira a panha, as diárias e o custo por hectare. No exemplo inicial, R$ 560 de panha e R$ 220 de diárias somam R$ 780. O serviço sem talhão faz parte desse total.
+- [Acertos](simulador.html#acertos). Confira o dia 11/12 de Ana Souza. Simule o pagamento e selecione **Já acertados → Ana Souza → Comprovante digital**. O PDF tem identificação de simulação. O site não gera links públicos nem envia mensagens pelo WhatsApp.
+- Em **Apanhadores**, experimente editar o celular com DDD usando apenas dados fictícios. Em **Configurações**, explore a Central de notificações e os lembretes de acerto. As preferências duram até recarregar a página e a demonstração não envia notificações ao dispositivo.
 
 O Sítio Boa Vista, a equipe, os valores e as divisas são fictícios. A captura do mapa ampliado e a da lista de talhões usam um cenário de demonstração próprio. A imagem estática mostra lavouras de Três Pontas (MG) no Esri World Imagery. A camada de metadados de 60 cm, consultada no centro da cena, identifica Vantor Vivid, WorldView-3 (WV03), de 30/08/2024. A imagem é usada sob licença, © 2026 Esri e seus licenciadores, todos os direitos reservados. Os [termos para mapas estáticos](https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html) exigem atribuição. Os limites, medições e cultivos da demonstração não correspondem a cadastros reais.
 
@@ -25,3 +32,9 @@ O JavaScript compilado enviado ao navegador é inspecionável. Os fontes do proj
 ## Verificação local em 13/12/2026
 
 No Chromium, foram exercitados os cinco destinos do menu em 320, 390, 768 e 1280 pixels. Também foram testados cadastro, presença, diária, vale, pagamento simulado, colheita sem sinal, atualização do relatório, reinício, ampliação das capturas e consulta aos talhões. A resolução dos caminhos na subpasta `/balaio-portfolio/` foi verificada com respostas locais. Essa verificação não cobre o site publicado nem homologa o aplicativo de produção.
+
+## Verificação local em 14/12/2026
+
+No Edge, a página passou pela navegação das abas por teclado, ampliação de imagens e conferência de largura em 320, 390, 768 e 1366 px. Os três atalhos abriram as telas correspondentes. O ditado simulado de 2,5 balaios no Alto elevou o custo total para R$ 830. Também foram conferidos o extrato, o download do comprovante de R$ 45, a edição e consulta de celular fictício e a criação, alteração e desativação de lembrete.
+
+No Chromium, o roteiro de regressão percorreu as cinco telas principais em 320, 390, 768 e 1280 px e verificou a fila sem sinal, o relatório, o cadastro, a presença, a diária, o vale, o acerto e a ampliação do mapa. Os testes usaram dados de demonstração. Não houve chamadas à API do aplicativo.

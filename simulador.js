@@ -2,7 +2,8 @@
 const frame = document.querySelector('iframe');
 const network = document.querySelector('#network');
 const dialog = document.querySelector('dialog');
-frame.src = 'demo/app.html?v=mapa2' + (location.hash === '#acertos' ? '#acertos' : '');
+const examples = ['#acertos', '#voz', '#talhoes'];
+frame.src = 'demo/app.html?v=20261214' + (examples.includes(location.hash) ? location.hash : '');
 network.onclick = () => {
   const offline = network.getAttribute('aria-pressed') === 'false';
   network.setAttribute('aria-pressed',String(offline));

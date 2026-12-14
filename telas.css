@@ -1,4 +1,33 @@
 .ampliar{display:block;cursor:zoom-in}
+.news{padding-block:clamp(32px,5vw,64px)}
+.news-heading .kicker{font:800 .75rem/1.5 system-ui;letter-spacing:.13em;margin-bottom:16px}
+.news-tabs:not([hidden]){display:flex;border-bottom:1px solid #cdbba6;gap:clamp(14px,2.5vw,32px)}
+.news-tabs button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:10px 0;min-height:44px;font:600 1rem/1.35 system-ui;color:var(--muted);background:none;cursor:pointer}
+.news-tabs button[aria-selected=true],.news-tabs button:hover{color:var(--green);border-color:currentColor}
+.news-tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.news-copy{padding-top:24px}
+.news-copy h3{margin:0;font:normal clamp(2rem,3.7vw,3.25rem)/1.04 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+.news-copy p{color:var(--muted);max-width:54ch}
+.news-copy .button{margin-top:6px}
+.news-panel figure{margin:0;text-align:center;align-self:center}
+.news-panel .ampliar{margin:auto;width:min(100%,310px)}
+.news-panel img{border-radius:17px;box-shadow:0 8px 28px #4c32151a}
+#ex-talhoes img{max-height:570px;object-fit:cover;object-position:top;mask-image:linear-gradient(black 94%,transparent)}
+.news-panel figcaption{margin-top:12px;font-size:.8rem;color:var(--muted)}
+@media(min-width:761px){
+  .news:has(.news-tabs:not([hidden])){display:grid;grid-template-columns:1.12fr 1fr;grid-template-rows:auto auto;column-gap:5%;align-content:center;min-height:680px}
+  .news-tabs{width:fit-content}
+  .news-heading{align-self:end}
+  .news-panel:not([hidden]){display:contents}
+  .news-panel figure{grid-area:1/2/3/3}
+}
+@media(max-width:760px){
+  .news-tabs:not([hidden]){justify-content:space-between;gap:6px}
+  .news-tabs button{font-size:clamp(.81rem,3.9vw,1rem)}
+  .news-copy p{font-size:.93rem}
+  .news-copy .button{font-size:.92rem}
+  .news-panel figure{margin-top:26px}
+}
 .ampliar img{transition:box-shadow .15s ease}
 .ampliar:hover img{box-shadow:0 0 0 2px var(--green)}
 .gallery,.gallery .shot{min-width:0}

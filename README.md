@@ -8,9 +8,9 @@ O Balaio Sustentável é uma evolução planejada para acompanhar indicadores so
 
 Abra `index.html` e escolha **Experimentar o Balaio**. A página `simulador.html` carrega a interface compilada em `demo/`. As dez capturas em `telas/` são de 13 e 14/12/2026. Use a mesma estrutura de pastas ao copiar o site.
 
-### Novidades de 14/12/2026
+### Recursos da demonstração
 
-- [Colheita por voz](simulador.html#voz). Escolha **Lançar por voz → Simular ditado**. Revise a frase de exemplo, confirme e salve. O simulador não usa o microfone. No aplicativo, o piloto de voz depende de internet e navegador compatível.
+- A seção **Como funciona** mostra a revisão da colheita por voz. No [exemplo de revisão](simulador.html#voz), você pode corrigir os dados de uma frase escrita e confirmar para preencher o formulário. A demonstração não grava nem reproduz áudio. O ditado no aplicativo depende de internet e navegador compatível.
 - [Mão de obra por talhão](simulador.html#talhoes). Confira a panha, as diárias e o custo por hectare. No exemplo inicial, R$ 560 de panha e R$ 220 de diárias somam R$ 780. O serviço sem talhão faz parte desse total.
 - [Acertos](simulador.html#acertos). Confira o dia 11/12 de Ana Souza. Simule o pagamento e selecione **Já acertados → Ana Souza → Comprovante digital**. O PDF tem identificação de simulação. O site não gera links públicos nem envia mensagens pelo WhatsApp.
 - Em **Apanhadores**, experimente editar o celular com DDD usando apenas dados fictícios. Em **Configurações**, explore a Central de notificações e os lembretes de acerto. As preferências duram até recarregar a página e a demonstração não envia notificações ao dispositivo.
@@ -35,6 +35,6 @@ No Chromium, foram exercitados os cinco destinos do menu em 320, 390, 768 e 1280
 
 ## Verificação local em 14/12/2026
 
-No Edge, a página passou pela navegação das abas por teclado, ampliação de imagens e conferência de largura em 320, 390, 768 e 1366 px. Os três atalhos abriram as telas correspondentes. O ditado simulado de 2,5 balaios no Alto elevou o custo total para R$ 830. Também foram conferidos o extrato, o download do comprovante de R$ 45, a edição e consulta de celular fictício e a criação, alteração e desativação de lembrete.
+No Edge, a página passou pela navegação das abas por teclado, ampliação de imagens e conferência de largura em 320, 390, 768 e 1366 px. Os atalhos abriram as telas correspondentes. O lançamento de exemplo de 2,5 balaios no Alto elevou o custo total para R$ 830. Também foram conferidos o extrato, o download do comprovante de R$ 45, a edição e consulta de celular fictício e a criação, alteração e desativação de lembrete.
 
 No Chromium, o roteiro de regressão percorreu as cinco telas principais em 320, 390, 768 e 1280 px e verificou a fila sem sinal, o relatório, o cadastro, a presença, a diária, o vale, o acerto e a ampliação do mapa. Os testes usaram dados de demonstração. Não houve chamadas à API do aplicativo.

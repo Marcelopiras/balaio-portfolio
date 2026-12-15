@@ -29,6 +29,14 @@ O dia da simulação é 11/12/2026. A semana começa com 28 balaios em 15 lança
 
 O JavaScript compilado enviado ao navegador é inspecionável. Os fontes do projeto privado, o backend, os mapas privados de produtores e as credenciais não fazem parte do pacote. Os arquivos compilados e as capturas representam uma versão específica do app e precisam ser renovados quando a interface mudar.
 
+## Um dia de colheita com o Balaio
+
+Em **Um dia na lavoura**, cada horário abre um cenário independente do Sítio Boa Vista. **Voltar ao dia** retorna à etapa escolhida. Na demonstração, `demo/atalhos.js` abre a presença ou o lançamento de colheita pelos controles da interface. Às 14h o simulador começa com a falta de sinal ativada. Ao renovar a interface compilada, confira os nomes dos botões e os atalhos nas telas estreitas e largas.
+
+## Primeiros testes
+
+O botão **Quero participar dos testes** leva à inscrição por e-mail. Nome, município e estado, tamanho da equipe e autorização de contato são obrigatórios. WhatsApp é opcional. **Revisar inscrição** só monta o texto na página. **Abrir meu e-mail** solicita ao aplicativo de e-mail que prepare a mensagem para balaio.cafe.app@gmail.com. A pessoa precisa enviar a mensagem para concluir a inscrição. Também é possível copiar o texto. O site não mantém uma lista de inscritos nem confirma recebimento.
+
 ## Estatísticas de uso
 
 No GitHub Pages, **Aceitar** permite que o Google Analytics 4 use cookies para medir visitas e tempo de navegação. **Recusar** mantém a navegação disponível sem carregar a tag. Para rever a escolha, use **Cookies** no rodapé do portfólio ou no topo do simulador. A preferência fica neste navegador. Se o armazenamento estiver indisponível, a escolha só vale para a página aberta.
@@ -46,3 +54,7 @@ No Chromium, foram exercitados os cinco destinos do menu em 320, 390, 768 e 1280
 No Edge, a página passou pela navegação das abas por teclado, ampliação de imagens e conferência de largura em 320, 390, 768 e 1366 px. Os atalhos abriram as telas correspondentes. O lançamento de exemplo de 2,5 balaios no Alto elevou o custo total para R$ 830. Também foram conferidos o extrato, o download do comprovante de R$ 45, a edição e consulta de celular fictício e a criação, alteração e desativação de lembrete.
 
 No Chromium, o roteiro de regressão percorreu as cinco telas principais em 320, 390, 768 e 1280 px e verificou a fila sem sinal, o relatório, o cadastro, a presença, a diária, o vale, o acerto e a ampliação do mapa. Os testes usaram dados de demonstração. Não houve chamadas à API do aplicativo.
+
+## Verificação local em 15/12/2026
+
+No Chromium, os cinco horários e o retorno ao roteiro funcionaram em 320 e 1280 px. A presença de Pedro foi registrada e a colheita sem sinal de João elevou o total confirmado de seis para oito balaios após a reconexão simulada. A largura da página foi conferida em 320, 390, 760, 768, 820, 900, 1024 e 1280 px. Também foram testados o teclado, o menu móvel, a galeria, o mapa, o consentimento, a validação do WhatsApp e a edição da inscrição. Com dados fictícios e interceptação local foram conferidos a cópia, a alternativa à cópia bloqueada, o destinatário, o assunto e o texto do e-mail. Nenhuma mensagem foi enviada.

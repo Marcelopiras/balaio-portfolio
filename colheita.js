@@ -2,7 +2,23 @@
   const times = document.querySelector('.day-times');
   const scene = document.querySelector('.day-scene');
   const tabs = Array.from(times.querySelectorAll('[role=tab]'));
+  const controls = scene.querySelector('.day-controls');
+  const back = controls.querySelector('.day-back');
+  const next = controls.querySelector('.day-next');
+  const action = next.querySelector('.day-action');
+  const count = controls.querySelector('.day-count');
+  let current = 0;
+
   function show(selected) {
+    current = tabs.indexOf(selected);
+    const following = tabs[current + 1];
+    back.disabled = current === 0;
+    action.textContent = following
+      ? 'Avançar para ' + following.querySelector('time').textContent
+      : 'Rever o dia';
+    count.firstElementChild.textContent = (current + 1) + ' de ' + tabs.length;
+    const label = selected.querySelector('span').textContent;
+    count.querySelector('.day-detail').textContent = ' · ' + selected.querySelector('time').textContent + ' · ' + label;
     for (const tab of tabs) {
       const active = tab === selected;
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
@@ -14,13 +30,18 @@
       if (active) scene.dataset.period = panel.id.slice(4);
     }
   }
+  back.addEventListener('click', () => {
+    show(tabs[current - 1]);
+    if (back.disabled) next.focus({ preventScroll: true });
+  });
+  next.addEventListener('click', () => show(tabs[(current + 1) % tabs.length]));
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => show(tab));
     tab.addEventListener('keydown', event => {
-      const next = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
-      if (next === undefined) return;
+      const destination = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (destination === undefined) return;
       event.preventDefault();
-      const target = tabs[(next + tabs.length) % tabs.length];
+      const target = tabs[(destination + tabs.length) % tabs.length];
       show(target);
       target.focus();
     });
@@ -32,6 +53,8 @@
   });
   show(previous || tabs[0]);
   times.hidden = false;
+  controls.hidden = false;
+  document.querySelector('.day-intro').hidden = false;
 })();
 // A mensagem existe apenas na página. Nada é enviado ao revisar ou copiar.
 (() => {

@@ -1,4 +1,8 @@
 /* Roteiro do Sítio Boa Vista */
+.day-link {
+  display:inline-flex; align-items:center; gap:6px; min-height:44px;
+  color:var(--green); font-weight:700; text-underline-offset:4px;
+}
 #dia { border-top:1px solid var(--line) }
 #dia h2, #inscricao h2 { text-wrap:balance }
 .day-intro { color:var(--muted); margin:18px 0 26px }
@@ -7,7 +11,15 @@
   display:grid; justify-items:center; position:relative; gap:6px; padding:5px 0;
   background:none; border:none; color:var(--muted); font:inherit; cursor:pointer;
 }
-.day-times time { font:normal clamp(1.05rem,2.25vw,1.7rem) Georgia,serif; letter-spacing:-.03em }
+.day-times time {
+  font:650 clamp(1rem,1.6vw,1.2rem)/1.4 system-ui,sans-serif;
+  padding:6px 16px; border-radius:24px; border:1px solid #b5a38f;
+  background:var(--white); color:var(--green);
+}
+.day-times button:hover time { background:var(--apple); border-color:var(--green) }
+.day-times [aria-selected=true] time, .day-times [aria-selected=true]:hover time {
+  background:var(--green); color:white; border-color:var(--green);
+}
 .day-times span { font-weight:600; font-size:.94rem }
 .day-times button::after {
   content:""; grid-row:2; width:100%; height:20px;
@@ -32,7 +44,46 @@
 .day-scene[data-period=sinal] { --sky:#8cb0b7; --light:#efe7c9; --sun:translate(335px,55px); --tint:#657365; --tone:.07 }
 .day-scene[data-period=custo] { --sky:#e6a468; --light:#ffe591; --sun:translate(415px,97px); --tone:.14 }
 .day-scene[data-period=acerto] { --sky:#886084; --light:#ff9a63; --sun:translate(471px,140px); --tint:#432445; --tone:.25 }
-.day-farm { width:100%; height:100%; min-height:0; grid-column:2; grid-row:1; display:block }
+.day-view {
+  position:relative; grid-column:2; grid-row:1; align-self:stretch;
+  min-height:320px; display:flex; align-items:end; justify-content:center;
+  padding:clamp(10px,2vw,24px);
+}
+.day-farm { position:absolute; inset:0; width:100%; height:100%; display:block }
+.day-controls:not([hidden]) {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:4px; background:var(--white); border-radius:32px;
+  box-shadow:0 3px 14px #24190c42; isolation:isolate;
+}
+.day-controls button {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:44px; min-width:44px; border:0; border-radius:26px;
+  color:var(--green); background:var(--apple); cursor:pointer;
+  font:650 .94rem/1.25 system-ui,sans-serif;
+}
+.day-controls [aria-hidden] { font:normal 1.35rem/1 system-ui }
+.day-controls .day-back { position:relative; z-index:1 }
+.day-back:disabled { background:#eee8dd; color:#a79b90; cursor:default }
+.day-controls .day-next { padding:8px 16px; background:var(--green); color:white }
+/* A área de avanço inclui a paisagem. A seta de voltar fica acima dela. */
+.day-next::before { content:""; position:absolute; inset:0 }
+.day-next:hover { background:#365941 }
+.day-back:enabled:hover { background:#c6d8a5 }
+.day-controls button:focus-visible { outline:3px solid var(--accent); outline-offset:1px }
+.day-count { font-size:.86rem; font-weight:650; white-space:nowrap; font-variant-numeric:tabular-nums }
+.day-detail { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.day-note { margin:14px 0 0; color:var(--muted); font-size:.9rem }
+@media(min-width:761px) {
+  /* Mantém a paisagem e os controles na mesma posição ao mudar de horário. */
+  .day-times:not([hidden]) + .day-scene .day-copy { display:grid }
+  .day-copy [role=tabpanel] { grid-area:1/1; align-self:center }
+  .day-copy [role=tabpanel][hidden] { display:block; visibility:hidden }
+  .day-times[hidden] + .day-scene .day-view { align-self:start; position:sticky; top:0 }
+}
+@media(min-width:761px) and (max-width:960px) {
+  .day-scene[data-period=equipe] { --sun:translate(175px,106px) }
+  .day-scene[data-period=acerto] { --sun:translate(425px,132px) }
+}
 .day-sun { transform:var(--sun) }
 @media(prefers-reduced-motion:no-preference) {
   .day-sun { transition:transform .48s ease-in-out }
@@ -45,13 +96,17 @@
 .day-times[hidden] + .day-scene article + article { border-top:1px solid var(--line); padding-top:20px; margin-top:20px }
 @media(max-width:760px) {
   .day-times span { font-size:clamp(.64rem,2.95vw,.86rem) }
-  .day-times time { font-size:clamp(.94rem,4.1vw,1.25rem) }
+  .day-times time { font-size:clamp(.76rem,3.65vw,1rem); padding:6px clamp(4px,1.4vw,10px) }
   .day-times button { gap:3px }
   .day-intro { font-size:.94rem; margin:12px 0 14px }
   .day-times:not([hidden]) { margin-bottom:12px }
-  .day-scene { grid-template-columns:1fr }
-  .day-farm { grid-column:1; height:auto; aspect-ratio:2.15; width:100% }
+  .day-scene { grid-template-columns:minmax(0,1fr) }
+  .day-view { grid-column:1; min-height:184px; min-width:0; width:100%; aspect-ratio:1.8; padding-inline:6px }
+  .day-controls:not([hidden]) { gap:clamp(5px,2vw,8px) }
+  .day-controls .day-next { padding:8px 12px; font-size:clamp(.8rem,3.7vw,.94rem); gap:5px }
+  .day-count, .day-note { font-size:.82rem }
   .day-copy { padding:20px }
+  .day-copy h3 { text-wrap:pretty }
   .day-copy p:not(.kicker) { font-size:.95rem }
   .day-copy .button { font-size:.92rem }
 }

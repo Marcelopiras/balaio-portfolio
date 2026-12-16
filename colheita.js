@@ -34,7 +34,9 @@
     show(tabs[current - 1]);
     if (back.disabled) next.focus({ preventScroll: true });
   });
-  next.addEventListener('click', () => show(tabs[(current + 1) % tabs.length]));
+  const advance = () => show(tabs[(current + 1) % tabs.length]);
+  next.addEventListener('click', advance);
+  scene.querySelector('.day-farm').addEventListener('click', advance);
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => show(tab));
     tab.addEventListener('keydown', event => {

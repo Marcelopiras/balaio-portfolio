@@ -68,10 +68,10 @@ function showScreen() {
   devices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
   gallery.querySelector('#screen-count').textContent = (picker.selectedIndex + 1) + ' de ' + picker.length;
   gallery.querySelector('#screen-description').textContent = item.dataset.description;
-  gallery.querySelector('.button').href = 'simulador.html?v=20261217b&tela=' + item.value + '&modo=' + device + '#' + item.dataset.route;
+  gallery.querySelector('.button').href = 'simulador.html?v=20261217c&tela=' + item.value + '&modo=' + device + '#' + item.dataset.route;
   gallery.querySelector('figcaption span').hidden = !(item.value === 'propriedade' || (pc && item.value === 'talhoes'));
   preview.setAttribute('aria-label', 'Ampliar ' + name);
-  preview.href = 'telas/' + (pc ? 'pc-' : '') + item.value + '.jpg?v=20261217b';
+  preview.href = 'telas/' + (pc ? 'pc-' : '') + item.value + '.jpg?v=20261217c';
   shot.alt = 'Balaio · ' + name;
   shot.src = preview.href;
 }

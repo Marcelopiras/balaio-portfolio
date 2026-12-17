@@ -3,10 +3,17 @@
   const offline = location.hash === '#sem-sinal';
   const person = { '#ana': 'Ana Souza', '#diarias': 'Pedro Alves' }[location.hash];
   const menu = ['#menu', '#offline'].includes(location.hash);
-  if (!offline && !person && !menu && !['#presenca', '#servicos'].includes(location.hash)) return;
+  const actions = {
+    '#extrato': ['Rosa Santos', 'Ver extrato do período'],
+    '#complemento': ['Rosa Santos', '+ Adicionar complemento'],
+    '#pagamento': ['Selecionar'],
+    '#presenca': ['Registrar presença'],
+    '#servicos': ['Diárias e serviços'],
+    '#sem-sinal': ['Registrar colheita', 'Lançar colheita'],
+  }[location.hash] || (menu ? ['Abrir menu'] : person ? ['Selecionar'] : null);
+  if (!actions) return;
 
   const root = document.getElementById('root');
-  const actions = menu ? ['Abrir menu'] : person ? ['Acertar'] : offline ? ['Registrar colheita', 'Lançar colheita'] : [location.hash === '#servicos' ? 'Diárias e serviços' : 'Registrar presença'];
   const observer = new MutationObserver(advance);
   const timeout = setTimeout(() => observer.disconnect(), 8000);
   function stop() {
@@ -29,16 +36,20 @@
         return;
       }
       if (!person) return;
-      const details = buttons.find(item => item.getAttribute('aria-label') === 'Detalhes de ' + person);
+      const details = buttons.find(item => item.getAttribute('aria-label')?.startsWith('Detalhes de ' + person));
       if (!details) return;
       stop();
       if (details.getAttribute('aria-expanded') === 'false') details.click();
       return;
     }
-    const button = menu ? root.querySelector('button[aria-label="Abrir menu"]') : find(actions[0]);
+    const selector = {
+      'Rosa Santos': 'button.closed-payment-toggle[aria-label^="Rosa Santos"]',
+      'Abrir menu': 'button[aria-label="Abrir menu"]',
+    }[actions[0]];
+    const button = selector ? root.querySelector(selector) : find(actions[0]);
     if (!button || button.disabled) return;
     actions.shift();
-    if (!offline && !person && location.hash !== '#offline') stop();
+    if (!actions.length && !offline && !person && location.hash !== '#offline') stop();
     button.click();
   }
   observer.observe(root, {subtree:true, childList:true, attributes:true});

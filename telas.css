@@ -54,3 +54,8 @@ body:has(#zoom[open]){overflow:hidden}
 }
 
 #zoom .map-credit{padding:12px 16px;text-align:center;font-size:.8rem;color:var(--muted)}
+.settlement-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,46px);margin:0 0 26px;padding:0;list-style:none;counter-reset:step}
+.settlement-steps li{counter-increment:step;padding-top:14px;border-top:1px solid #cdbba6;color:var(--muted)}
+.settlement-steps strong{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:normal 1.65rem/1.2 Georgia,serif;color:var(--green)}
+.settlement-steps strong::before{content:counter(step);font:700 .9rem system-ui;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fffaf1}
+@media(max-width:760px){.settlement-steps{grid-template-columns:1fr}.settlement-steps strong{font-size:1.4rem}}

@@ -2,13 +2,14 @@
 const frame = document.querySelector('iframe');
 const network = document.querySelector('#network');
 const dialog = document.querySelector('dialog');
-const examples = ['#acertos', '#voz', '#talhoes', '#presenca', '#sem-sinal'];
+const examples = ['#ana', '#diarias', '#acertos', '#voz', '#talhoes', '#presenca', '#sem-sinal'];
 const exitLink = document.querySelector('header a');
 if (new URLSearchParams(location.search).get('roteiro') === '1' && examples.includes(location.hash)) {
-  exitLink.href = './index.html?etapa=' + location.hash.slice(1) + '#dia';
+  const step = location.hash === '#acertos' ? 'ana' : location.hash.slice(1);
+  exitLink.href = './index.html?etapa=' + step + '#dia';
   exitLink.textContent = 'Voltar ao dia';
 }
-frame.src = 'demo/app.html?v=20261215' + (examples.includes(location.hash) ? location.hash : '');
+frame.src = 'demo/app.html?v=20261217' + (examples.includes(location.hash) ? location.hash : '');
 network.onclick = () => {
   const offline = network.getAttribute('aria-pressed') === 'false';
   network.setAttribute('aria-pressed',String(offline));

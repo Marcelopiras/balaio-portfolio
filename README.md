@@ -6,25 +6,26 @@ O Balaio Sustentável é uma evolução planejada para acompanhar indicadores so
 
 ## Demonstração do portfólio
 
-Abra `index.html` e escolha **Experimentar o Balaio**. A página `simulador.html` carrega a interface compilada em `demo/`. As dez capturas em `telas/` são de 13 e 14/12/2026. Use a mesma estrutura de pastas ao copiar o site.
+Abra `index.html` e escolha **Experimentar o Balaio**. A página `simulador.html` carrega a interface compilada em `demo/`. As dez capturas em `telas/` são de 13 a 17/12/2026. Use a mesma estrutura de pastas ao copiar o site.
 
 ### Recursos da demonstração
 
 - A seção **Como funciona** mostra a revisão da colheita por voz. No [exemplo de revisão](simulador.html#voz), você pode corrigir os dados de uma frase escrita e confirmar para preencher o formulário. A demonstração não grava nem reproduz áudio. O ditado no aplicativo depende de internet e navegador compatível.
 - [Mão de obra por talhão](simulador.html#talhoes). Confira a panha, as diárias e o custo por hectare. No exemplo inicial, R$ 560 de panha e R$ 220 de diárias somam R$ 780. O serviço sem talhão faz parte desse total.
-- [Acertos](simulador.html#acertos). Confira o dia 11/12 de Ana Souza. Simule o pagamento e selecione **Já acertados → Ana Souza → Comprovante digital**. O PDF tem identificação de simulação. O site não gera links públicos nem envia mensagens pelo WhatsApp.
+- [Acertos](simulador.html#acertos). Em **A acertar**, abra **Acertar** para conferir a produção por apanhador e escolher os dias. O [exemplo de Ana Souza](simulador.html#ana) abre os detalhes sem selecionar datas. Marque apenas 11/12. Dos R$ 60 brutos, o vale desconta R$ 15. Escolha **Fechar sem pagar**, volte aos acertos e abra **A pagar → Pagar**. Marque Ana e confirme o pagamento simulado. Em **Quitados**, abra o acerto dela e escolha **Comprovante digital**. Os PDFs colorido e térmicos de 58 e 80 mm identificam a simulação. O site não gera links públicos nem envia mensagens pelo WhatsApp.
+- [Diárias de Pedro Alves](simulador.html#diarias). Marque 08/12 e 10/12 para comparar uma diária de R$ 110 com duas de R$ 220 no total. Os exemplos de Ana e Pedro começam com a busca preenchida. **Limpar busca** mostra a equipe inteira.
 - Em **Apanhadores**, experimente editar o celular com DDD usando apenas dados fictícios. Em **Configurações**, explore a Central de notificações e os lembretes de acerto. As preferências duram até recarregar a página e a demonstração não envia notificações ao dispositivo.
 
 O Sítio Boa Vista, a equipe, os valores e as divisas são fictícios. A captura do mapa ampliado e a da lista de talhões usam um cenário de demonstração próprio. A imagem estática mostra lavouras de Três Pontas (MG) no Esri World Imagery. A camada de metadados de 60 cm, consultada no centro da cena, identifica Vantor Vivid, WorldView-3 (WV03), de 30/08/2024. A imagem é usada sob licença, © 2026 Esri e seus licenciadores, todos os direitos reservados. Os [termos para mapas estáticos](https://doc.esri.com/en/arcgis-online/latest/reference/static-maps.html) exigem atribuição. Os limites, medições e cultivos da demonstração não correspondem a cadastros reais.
 
 Em **Minha propriedade**, a visualização normal e a ampliada usam a mesma ortofoto de Kauaʻi, Havaí, de 11/02/2022. O recorte local em `demo/lavoura.jpg` vem do [USDA-FSA / NAIP, via NOAA](https://www.fisheries.noaa.gov/inport/item/69406), com resolução original de 60 cm. Os talhões são fictícios. O simulador não consulta serviços de mapas externos.
 
-O dia da simulação é 11/12/2026. A semana começa com 28 balaios em 15 lançamentos. Para ver o acerto de R$ 45, abra Acertos, escolha Ana Souza e confira o dia 11/12.
+O dia da simulação é 11/12/2026. A semana começa com 28 balaios em 15 lançamentos. A produção em aberto soma R$ 780, incluindo as duas diárias de Pedro.
 
 - **Simular sem sinal** permite testar a fila de envio. **Voltar ao sinal** retoma os lançamentos na memória da aba.
 - **Recomeçar** restaura os exemplos. Recarregar também descarta as alterações.
 - Use apenas dados inventados. O CPF do cadastro é demonstrativo e bloqueado para edição.
-- A demonstração usa uma propriedade. Login, persistência offline, comunicação com o servidor, serviços de localização, download de imagens e parte das configurações administrativas ficam fora desta versão.
+- A demonstração usa uma propriedade. Login, persistência offline, comunicação com o servidor, serviços de localização, download de imagens cotações ao vivo e parte das configurações administrativas ficam fora desta versão.
 - Os pagamentos são simulados. Não há movimentação de dinheiro. Os cálculos de exemplo não servem para remunerar pessoas reais.
 
 O JavaScript compilado enviado ao navegador é inspecionável. Os fontes do projeto privado, o backend, os mapas privados de produtores e as credenciais não fazem parte do pacote. Os arquivos compilados e as capturas representam uma versão específica do app e precisam ser renovados quando a interface mudar.
@@ -64,3 +65,7 @@ No Chromium, os cinco horários e o retorno ao roteiro funcionaram em 320 e 1280
 No Chromium, a navegação pelos cinco horários, a seta de retorno, **Rever o dia**, o teclado e a largura do cartão foram verificados em 320, 390, 760, 768, 820, 900, 1024 e 1280 px. Em 320 e 1280 px, as cinco tarefas abriram o simulador e **Voltar ao dia** retomou cada etapa. Sem JavaScript, os cinco textos ficaram disponíveis. A verificação usou arquivos locais e não incluiu o site publicado.
 
 Após mover os controles para baixo da paisagem, a mesma verificação passou nas oito larguras. Também foram conferidos o clique ou toque no centro e nos cantos da ilustração, a separação entre a imagem e os controles e a altura mínima de 44 px dos botões.
+
+## Verificação local em 17/12/2026
+
+A demonstração usa a interface da v303 com dados fictícios mantidos em memória. No Edge, a seleção das duas diárias, o pagamento simulado, o comprovante de Pedro e o retorno aos cinco horários da fazenda passaram em 320, 390, 768 e 1366 px. A conferência também incluiu o vale de Ana, o extrato, os três formatos de PDF, o cadastro, a presença, as diárias, a revisão da colheita, a fila sem sinal, o relatório e o mapa. O total do dia passou de 6 para 8 balaios após a reconexão simulada. Os testes não enviaram dados para a API do aplicativo. A impressão em papel e a navegação em aparelho físico não foram verificadas.

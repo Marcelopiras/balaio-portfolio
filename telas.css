@@ -59,3 +59,39 @@ body:has(#zoom[open]){overflow:hidden}
 .settlement-steps strong{display:flex;align-items:center;gap:10px;margin-bottom:8px;font:normal 1.65rem/1.2 Georgia,serif;color:var(--green)}
 .settlement-steps strong::before{content:counter(step);font:700 .9rem system-ui;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fffaf1}
 @media(max-width:760px){.settlement-steps{grid-template-columns:1fr}.settlement-steps strong{font-size:1.4rem}}
+
+#telas{display:grid;grid-template-columns:minmax(315px,1fr) minmax(0,1.9fr);align-items:center;gap:clamp(24px,4vw,56px)}
+#telas h2{margin-bottom:24px}
+#telas button,#screen-picker{min-height:46px;border:1px solid #bcab99;background:var(--white);color:var(--green);font:600 1rem system-ui;cursor:pointer;border-radius:8px}
+#telas :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.screen-devices{display:flex;width:fit-content;gap:4px;border-radius:12px;padding:4px;background:#e8e2d5}
+#telas .screen-devices button{padding:0 16px;background:transparent;border:0;font-size:.94rem}
+#telas button[aria-pressed=true]{background:var(--green);color:var(--white)}
+#telas button:hover:not([aria-pressed=true]){background:var(--apple)}
+.screen-label{display:flex;justify-content:space-between;align-items:center;margin:24px 0 8px;font:600 .9rem system-ui}
+#screen-count,#screen-description,#telas figcaption{color:var(--muted)}
+.screen-controls{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}
+#telas .screen-controls button{font-size:1.35rem}
+#screen-picker{min-width:0;padding:0 6px}
+#screen-description{min-height:4.8em;line-height:1.5;margin:16px 0}
+#telas figure{margin:0;text-align:center}
+#telas .ampliar{margin:auto;width:min(100%,320px);overflow:hidden;max-height:515px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 10px 30px #5c362015}
+#telas .ampliar:hover{box-shadow:0 0 0 2px var(--green)}
+#telas.pc .ampliar{width:100%;max-height:none}
+#telas figcaption{margin-top:14px;font-size:.83rem}
+#zoom.desktop-shot{width:min(1366px,96vw)}
+#zoom.desktop-shot img{min-width:1000px}
+#zoom.desktop-shot form{left:0}
+@media(max-width:870px){
+  #telas{grid-template-columns:minmax(0,1fr)}
+  .screen-copy{width:min(100%,520px);margin:auto}
+  #telas h2{margin-bottom:16px}
+  #telas .button{display:block;text-align:center}
+  #screen-description{min-height:0;font-size:.94rem}
+  .screen-label{margin-top:16px}
+  #telas .ampliar{max-height:430px}
+}
+@media(max-width:370px){
+  .screen-controls{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+  #screen-picker{font-size:.9rem;padding:0 2px}
+}

@@ -35,7 +35,9 @@ document.querySelectorAll('.ampliar').forEach(link => {
     expanded.src = link.href;
     expanded.alt = link.querySelector('img').alt;
     const credits = zoom.querySelector('.map-credit');
-    const caption = link.closest('.site-map')?.querySelector('figcaption');
+    zoom.classList.toggle('desktop-shot', !!link.closest('#telas.pc'));
+    const caption = link.closest('.site-map')?.querySelector('figcaption') ||
+      link.closest('#telas')?.querySelector('figcaption span:not([hidden])');
     credits.hidden = !caption;
     credits.replaceChildren(...(caption ? [caption.cloneNode(true)] : []));
     zoom.showModal();
@@ -45,3 +47,41 @@ document.querySelectorAll('.ampliar').forEach(link => {
 zoom.addEventListener('click', event => {
   if (event.target === zoom) zoom.close();
 });
+
+const gallery = document.querySelector('#telas');
+const picker = gallery.querySelector('select');
+const devices = gallery.querySelectorAll('[data-device]');
+const preview = gallery.querySelector('.ampliar');
+const shot = preview.querySelector('img');
+const desktop = window.matchMedia('(min-width: 960px)');
+let device = desktop.matches ? 'pc' : 'celular';
+const galleryParams = new URLSearchParams(location.search);
+if ([...picker.options].some(item => item.value === galleryParams.get('tela'))) {
+  picker.value = galleryParams.get('tela');
+  if (['pc', 'celular'].includes(galleryParams.get('modo'))) device = galleryParams.get('modo');
+}
+function showScreen() {
+  const item = picker.selectedOptions[0];
+  const pc = device === 'pc';
+  const name = item.text + (pc ? ' no computador' : ' no celular');
+  gallery.classList.toggle('pc', pc);
+  devices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+  gallery.querySelector('#screen-count').textContent = (picker.selectedIndex + 1) + ' de ' + picker.length;
+  gallery.querySelector('#screen-description').textContent = item.dataset.description;
+  gallery.querySelector('.button').href = 'simulador.html?v=20261217b&tela=' + item.value + '&modo=' + device + '#' + item.dataset.route;
+  gallery.querySelector('figcaption span').hidden = !(item.value === 'propriedade' || (pc && item.value === 'talhoes'));
+  preview.setAttribute('aria-label', 'Ampliar ' + name);
+  preview.href = 'telas/' + (pc ? 'pc-' : '') + item.value + '.jpg?v=20261217b';
+  shot.alt = 'Balaio · ' + name;
+  shot.src = preview.href;
+}
+devices.forEach(button => button.addEventListener('click', () => {
+  device = button.dataset.device;
+  showScreen();
+}));
+gallery.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+  picker.selectedIndex = (picker.selectedIndex + Number(button.dataset.step) + picker.length) % picker.length;
+  showScreen();
+}));
+picker.addEventListener('change', showScreen);
+showScreen();

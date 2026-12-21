@@ -3,7 +3,11 @@
   const offline = location.hash === '#sem-sinal';
   const person = { '#ana': 'Ana Souza', '#diarias': 'Pedro Alves' }[location.hash];
   const menu = ['#menu', '#offline'].includes(location.hash);
+  const seasons = ['#safra', '#comparacao', '#movimentos'].includes(location.hash);
   const actions = {
+    '#safra': ['Safras', 'Painel'],
+    '#comparacao': ['Safras', 'Comparar safras'],
+    '#movimentos': ['Safras', 'Despesas, estoque e vendas'],
     '#extrato': ['Rosa Santos', 'Ver extrato do período'],
     '#complemento': ['Rosa Santos', '+ Adicionar complemento'],
     '#pagamento': ['Selecionar'],
@@ -43,15 +47,19 @@
       return;
     }
     const selector = {
+      'Safras': '.season-trigger[aria-label^="Safras Café"]',
+      'Painel': 'button[aria-label="Painel de Café 2026/27"]',
       'Rosa Santos': 'button.closed-payment-toggle[aria-label^="Rosa Santos"]',
       'Abrir menu': 'button[aria-label="Abrir menu"]',
     }[actions[0]];
-    const button = selector ? root.querySelector(selector) : find(actions[0]);
+    const button = selector ? document.querySelector(selector) : seasons
+      ? [...document.querySelectorAll('dialog.seasons button')].find(b => b.textContent.trim() === actions[0])
+      : find(actions[0]);
     if (!button || button.disabled) return;
     actions.shift();
     if (!actions.length && !offline && !person && location.hash !== '#offline') stop();
     button.click();
   }
-  observer.observe(root, {subtree:true, childList:true, attributes:true});
+  observer.observe(seasons ? document.body : root, {subtree:true, childList:true, attributes:true});
   advance();
 })();

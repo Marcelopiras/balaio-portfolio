@@ -25,9 +25,10 @@ document.querySelectorAll('.ampliar').forEach(link => {
     event.preventDefault();
     expanded.src = link.href;
     expanded.alt = link.querySelector('img').alt;
+    expanded.className = shot.className;
     const credits = zoom.querySelector('.map-credit');
-    zoom.classList.toggle('desktop-shot', !!link.closest('#telas.pc'));
-    const caption = gallery.querySelector('figcaption span:not([hidden])');
+    zoom.classList.toggle('desktop-shot', gallery.classList.contains('pc') && shot.naturalWidth > shot.naturalHeight);
+    const caption = gallery.querySelector('.credit:not([hidden])');
     credits.hidden = !caption;
     credits.replaceChildren(...(caption ? [caption.cloneNode(true)] : []));
     zoom.showModal();
@@ -51,14 +52,15 @@ function restoreScreen() {
   const legacy = { '#geo': 'propriedade', '#offline': 'sem-sinal', '#servicos': 'servicos', '#recursos': 'custos' };
   const prior = legacy[location.hash];
   const name = prior || params.get('tela');
-  picker.value = [...picker.options].some(item => item.value === name) ? name : 'voz';
+  picker.value = [...picker.options].some(item => item.value === name) ? name : 'inicio';
   if (['pc', 'celular'].includes(params.get('modo'))) device = params.get('modo');
   showScreen();
   if (prior) gallery.scrollIntoView();
 }
 function showScreen() {
   const item = picker.selectedOptions[0];
-  highlights.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shot === item.value)));
+  const highlight = ['comparacao', 'movimentos'].includes(item.value) ? 'safra' : item.value;
+  highlights.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shot === highlight)));
   const pc = device === 'pc';
   const name = item.text + (pc ? ' no computador' : ' no celular');
   gallery.classList.toggle('pc', pc);
@@ -69,11 +71,13 @@ function showScreen() {
   href.searchParams.set('tela', item.value);
   href.searchParams.set('modo', device);
   if (['#telas', '#como', '#como-funciona'].includes(location.hash)) history.replaceState(null, '', href);
-  gallery.querySelector('.button').href = 'simulador.html?v=20261217c&tela=' + item.value + '&modo=' + device + '#' + item.dataset.route;
-  gallery.querySelector('figcaption span').hidden = !(item.value === 'propriedade' || (pc && item.value === 'talhoes'));
+  gallery.querySelector('.button').href = 'simulador.html?v=326&tela=' + item.value + '&modo=' + device + '#' + item.dataset.route;
+  gallery.querySelector('.credit').hidden = !(item.value === 'propriedade' || (pc && item.value === 'talhoes'));
   preview.setAttribute('aria-label', 'Ampliar ' + name);
-  preview.href = 'telas/' + (pc ? 'pc-' : '') + item.value + '.jpg?v=20261217c';
+  preview.href = 'telas/' + (pc ? 'pc-' : '') + item.value + '.jpg?v=326';
   shot.alt = 'Balaio · ' + name;
+  shot.classList.toggle('voice-dialog', !pc && item.value === 'voz');
+  shot.classList.toggle('season-dialog', !pc && highlight === 'safra');
   shot.src = preview.href;
 }
 devices.forEach(button => button.addEventListener('click', () => {

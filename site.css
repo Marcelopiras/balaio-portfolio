@@ -47,7 +47,7 @@ button { cursor: pointer; font: inherit; }
 .site-brand svg { color: #63300c; }
 .site-header nav { display: flex; gap: clamp(26px,3vw,60px); font-size: 15px; color: #473727; }
 .site-header nav a { padding: 12px 0; }
-.site-header nav a:hover, .site-offline:hover, .balaio-site footer a:not([class]):hover { text-decoration: underline; text-underline-offset: 6px; }
+.site-header nav a:hover, .site-comparison:hover strong, .balaio-site footer a:not([class]):hover { text-decoration: underline; text-underline-offset: 6px; }
 .site-menu { display: none; }
 .balaio-site .site-action {
   display: inline-flex; align-items: center; justify-content: center; gap: 13px;
@@ -70,8 +70,7 @@ button { cursor: pointer; font: inherit; }
 .site-actions { display: flex; gap: 14px; margin: 31px 0 18px; }
 .balaio-site .site-secondary { color: var(--coffee); border-color: #977962; background: #fffaf0bb; gap: 10px; }
 .balaio-site .site-secondary:hover { background: #fffaf0; border-color: var(--coffee); }
-.balaio-site .site-offline { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 550; color: #4d553d; }
-.site-offline svg { width: 18px; }
+.site-features .site-comparison { display: inline-flex; justify-content: center; flex-wrap: wrap; gap: 2px 10px; margin-top: 32px; padding: 12px 20px; border-radius: 12px; color: var(--field); background: #edf1e4; }
 .site-features { padding: 50px 0 68px; text-align: center; }
 .site-features h2 { display: flex; justify-content: center; align-items: center; gap: 23px; }
 .site-features h2::before, .site-features h2::after { content: ""; height: 1px; width: 60px; background: #cfb489; }
@@ -137,7 +136,6 @@ button { cursor: pointer; font: inherit; }
   .site-actions { justify-content: center; margin: 23px 0 14px; }
   .site-actions .site-action { font-size: 14px; gap: 6px; padding: 0 clamp(6px,calc(20vw - 68px),14px); min-height: 50px; }
   .site-actions svg { width: 18px; flex-shrink: 0; }
-  .balaio-site .site-offline { font-size: 13px; }
   .site-features, .site-faq { padding-block: 44px; }
   .site-features h2 { gap: 9px; font-size: clamp(24px,7.6vw,32px); }
   .site-features h2::before, .site-features h2::after { width: 6%; }
@@ -162,12 +160,11 @@ button { cursor: pointer; font: inherit; }
 }
 
 .balaio-site .site-note { color: #535738; font-size: 15px; font-weight: 600; }
-.site-features .site-offline { margin-top: 32px; color: var(--field); font-size: 16px; font-weight: 650; }
 .site-demo { background: #edf1e4; }
 @media (max-width: 500px) {
   .balaio-site .site-note { font-size: 13px; }
   .balaio-site .site-demo-link { font-size: 14px; padding: 0 11px; }
-  .site-features .site-offline { font-size: 14px; }
+  .site-features .site-comparison { font-size: 15px; }
   .balaio-site .day-copy .day-link { margin-left: 0; display: flex; }
 }
 @media (max-width: 355px) {
@@ -178,8 +175,8 @@ button { cursor: pointer; font: inherit; }
 
 .join-box summary { cursor: pointer; color: var(--green); font-weight: 700; font-size: 18px; }
 .join-box[open] summary { margin-bottom: 24px; }
-.site-features .site-options a { display: block; }
-.site-options a::after { content: "Ver tela →"; display: inline-block; color: var(--field); font-size: 14px; font-weight: 650; margin-top: 12px; }
+.site-features .site-options a { display: flex; flex-direction: column; align-items: center; }
+.site-options a::after { content: "Ver tela →"; color: var(--field); font-size: 14px; font-weight: 650; padding-top: 12px; margin-top: auto; }
 #telas:focus { outline: none; }
 @media (min-width: 761px) and (max-width: 890px) {
   .site-hero { padding-bottom: 385px; }

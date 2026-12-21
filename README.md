@@ -6,11 +6,18 @@ O Balaio Sustentável é uma evolução planejada para acompanhar indicadores so
 
 ## Demonstração do portfólio
 
-Abra `index.html` e escolha **Abrir simulador**. A demonstração dispensa cadastro. A criação de contas reais ainda não está disponível ao público. A página `simulador.html` carrega a interface compilada em `demo/`. A [galeria](index.html#telas) reúne 32 telas e etapas da demonstração baseada no Balaio v315. Cada uma tem uma captura de celular e outra de computador em `telas/`. Use as setas ou a lista para escolher uma tela. **Abrir no simulador** leva à etapa correspondente ou ao início da tarefa. **Voltar às telas** recupera a imagem e a versão escolhidas. O simulador se adapta à largura disponível no navegador. Use a mesma estrutura de pastas ao copiar o site.
+Abra `index.html` e escolha **Abrir simulador**. A demonstração dispensa cadastro. A criação de contas reais ainda não está disponível ao público. A página `simulador.html` carrega a interface compilada em `demo/`. Use a mesma estrutura de pastas ao copiar o site.
+
+A [galeria](index.html#telas) tem 35 opções e 70 imagens em `telas/`. Use os atalhos, as setas ou a lista para escolher uma tela. Alterne entre celular e computador e toque na imagem para ampliar.
+
+A galeria usa capturas do simulador v326. **Abrir no simulador** leva à etapa correspondente ou ao início da tarefa, sem confirmar lançamentos. A demonstração se adapta à largura do navegador. **Voltar às telas** recupera a imagem e o dispositivo escolhidos.
 
 ### Recursos da demonstração
 
-- Em **Como funciona**, use os destaques de colheita por voz, presença, acerto de Ana, custo por talhão e registro sem sinal. Cada destaque seleciona a captura real do aplicativo com dados fictícios e oferece a tarefa correspondente no simulador. Toque na captura para ampliar. O simulador v315 mostra os custos por talhão e não oferece a comparação de duas safras. No [exemplo de revisão](simulador.html#voz), você pode corrigir os dados de uma frase escrita e confirmar para preencher o formulário. A demonstração não grava nem reproduz áudio. O ditado no aplicativo depende de internet e navegador compatível.
+- No [Início](simulador.html#inicio), confira 6 balaios hoje e 28 na semana. O [painel da safra](simulador.html#safra) inclui mais 7 de novembro. Dos 45 balaios previstos, a equipe já colheu 35. Os R$ 920 de mão de obra correspondem a R$ 26,29 por balaio.
+- Em [Comparar safras](simulador.html#comparacao), alterne entre a propriedade e cada talhão. A safra anterior tem 28 balaios e R$ 840 de mão de obra. A atual ainda está em andamento. Abra **Safras** no Início para planejar os talhões ou conferir o encerramento.
+- Em [Despesas, estoque e vendas](simulador.html#movimentos), registre uma entrada de 120 kg e venda 30 kg a R$ 1.200 por saca de 60 kg. Confira os 90 kg em estoque e os R$ 600 da venda simulada.
+- Em **Do campo ao acerto**, experimente a colheita sem sinal, a revisão por voz, o acerto de Ana e o custo por talhão. No [exemplo de revisão](simulador.html#voz), você pode corrigir os dados de uma frase escrita e confirmar para preencher o formulário. A demonstração não grava nem reproduz áudio. O ditado no aplicativo depende de internet e navegador compatível.
 - [Mercado do café](simulador.html#mercado). Alterne entre Arábica e Conilon e escolha um período para comparar o histórico. As séries de preços e a cotação do dólar são fictícias.
 - [Mão de obra por talhão](simulador.html#talhoes). Confira a panha, as diárias e o custo por hectare. No exemplo inicial, R$ 560 de panha e R$ 220 de diárias somam R$ 780. O serviço sem talhão faz parte desse total.
 - [Acertos](simulador.html#acertos). Em **A acertar**, toque em **Selecionar** para conferir a produção por apanhador e escolher os dias. O [exemplo de Ana Souza](simulador.html#ana) abre os detalhes sem selecionar datas. Marque apenas 11/12 e toque em **Conferir acerto**. Dos R$ 60 brutos, o vale desconta R$ 15. Escolha **Fechar sem pagar**, volte aos acertos e abra **A pagar → Selecionar**. Marque Ana, toque em **Registrar pagamento** e confirme o pagamento simulado. Em **Quitados**, abra o acerto dela e escolha **Comprovante digital**. Os PDFs colorido e térmicos de 58 e 80 mm identificam a simulação. O site não gera links públicos nem envia mensagens pelo WhatsApp.
@@ -24,7 +31,7 @@ O Sítio Boa Vista, a equipe, os valores e as divisas são fictícios. As captur
 
 O dia da simulação é 11/12/2026. A semana começa com 28 balaios em 15 lançamentos. A produção em aberto soma R$ 780, incluindo as duas diárias de Pedro. O acerto anterior de João tem R$ 80 em [A pagar](simulador.html#pagar). O de Rosa aparece em [Quitados](simulador.html#quitados). O pagamento de R$ 60 em 07/12 deixa o cartão **Pago na semana** verde no Início.
 
-- **Simular sem sinal** permite testar a fila de envio. **Voltar ao sinal** retoma os lançamentos na memória da aba.
+- **Simular sem sinal** permite testar a fila de envio. Em [Adicionar serviço](simulador.html#servico), ative a simulação, escolha Pedro, informe a atividade e confirme o valor da diária. Após **Voltar ao sinal**, confira a presença, a produção a fechar e o painel da safra. Tudo fica na memória da aba.
 - **Recomeçar** restaura os exemplos. Recarregar também descarta as alterações.
 - Use apenas dados inventados. O CPF do cadastro é demonstrativo e bloqueado para edição.
 - A demonstração começa com uma propriedade e permite cadastrar outras na memória da aba. A verificação de acesso offline é simulada. Login, persistência offline, comunicação com o servidor, localização real, download de mapas e cancelamento de conta ficam fora desta versão.
@@ -77,3 +84,7 @@ A demonstração usa a interface da v303 com dados fictícios mantidos em memór
 A galeria passou a 32 etapas com 64 imagens. A simulação usa os componentes da v315 e respostas fictícias para a busca por apelido, o volume posterior da diária, a conferência antes do fechamento e do pagamento, os complementos, o extrato por entrega e a justificativa individual de presença. Em celular compatível, Configurações mostra as instruções de instalação do aplicativo. O simulador não instala a PWA.
 
 No Edge, a galeria foi verificada de 320 a 1920 px e os 28 destinos em 390 e 1366 px. Os cinco horários da fazenda e os acertos de Pedro passaram em 320, 390, 768 e 1366 px. Os testes também cobriram a presença após o fechamento, a entrega sem sinal em período fechado, o complemento pelo histórico, o valor da diária após informar balaios, o guia com identificação de Android e os três PDFs. A verificação usou dados fictícios, sem chamadas à API. Não incluiu aparelho físico ou impressão em papel.
+
+## Simulador v326 · 21/12/2026
+
+As 35 telas levam a 31 destinos. A galeria mostra cada captura inteira e permite ampliá-la. No Edge, foram conferidas as 70 imagens em nove larguras, de 320 a 1920 px, e as 31 rotas em 390 e 1366 px. Os testes locais incluíram diárias sem sinal, presença após a sincronização, lançamentos refletidos na safra, comparação, movimentações, encerramento, acerto, pagamento simulado e PDFs. Os dados e regras da demonstração são exemplos em memória. A verificação não cobre o servidor do aplicativo, aparelho físico ou impressão em papel.

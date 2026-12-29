@@ -85,6 +85,71 @@ details[open] summary:after{content:"−"}
 summary:hover,details[open] summary,.link{color:var(--rust)}
 details p{max-width:50ch;margin:-5px 0 23px;line-height:1.65;color:#4a584f}
 .link{gap:10px;margin:-5px 0 24px;font-size:15px}
+.farm{background:#f4f1e2;border-top:1px solid #123e3017}
+.farm-layout{display:grid;grid-template-columns:41% 53%;column-gap:6%;align-content:center;padding-block:clamp(68px,6.4vw,108px)}
+.farm-intro{align-self:end}
+.farm h2{font-size:clamp(37px,3.98vw,61px)}
+.farm-copy{margin:24px 0 0;font-size:clamp(16px,1.27vw,20px);line-height:1.56;letter-spacing:-.012em;max-width:44ch;text-wrap:pretty}
+.farm-figure{grid-area:1/2/3/3;align-self:center;margin:0;min-width:0}
+.farm-photo{position:relative;overflow:hidden;border-radius:24px;background:#284932;isolation:isolate}
+.farm-photo img{display:block;width:100%;height:auto}
+.farm-name,.farm-photo button{position:absolute;display:flex;align-items:center;gap:8px;line-height:1.1;font-weight:660;box-shadow:0 2px 9px #10271e55}
+.farm-name{right:4%;top:5%;background:#102d23d9;color:#fffaf0;font-size:clamp(13px,1.02vw,16px);padding:10px 14px;border-radius:12px}
+.farm-name svg{width:1.15em;height:1.15em}
+.farm-areas{position:absolute;inset:0;width:100%;height:100%;stroke:none}
+.farm-areas polygon{cursor:pointer;fill:transparent;transition:fill .18s}
+.farm-areas polygon:hover{fill:#ffffff21}
+.farm-areas .selected{stroke:#fff9e5;stroke-width:2.5;fill:#fff6ce20;vector-effect:non-scaling-stroke}
+.farm-photo button{background:#fffaf0;color:#183c2f;min-height:40px;padding:8px 16px;font-size:clamp(15px,1.1vw,18px);border-radius:40px;translate:-50% -50%;transition:background .15s,color .15s}
+.farm-photo button::before,.plot-title::before{content:"";width:.75em;height:.75em;border-radius:50%;background:var(--plot-color);box-shadow:inset 0 0 0 1px #142f2026}
+.farm-photo button::after{content:"";position:absolute;inset:-5px 0}
+.farm-photo button[aria-pressed=true]{background:var(--forest);color:white;box-shadow:0 0 0 2px var(--plot-color),0 4px 14px #10271e60}
+.farm-photo button:hover{background:#261f17;color:white}
+.farm-photo button:focus-visible{outline-color:white}
+.farm [data-plot=alto]{--plot-color:#fdd253;left:26%;top:28%}
+.farm [data-plot=baixada]{--plot-color:#90e9a7;left:42.5%;top:51%}
+.farm [data-plot=lagoa]{--plot-color:#81cdfc;left:52%;top:75%}
+.farm-figure figcaption{font-size:14px;font-weight:540;text-align:center;color:#455846;margin-top:14px}
+.farm-data{align-self:start;margin-top:28px}
+#plot-result{border-block:1px solid #14392b36;padding:18px 0 21px}
+.plot-title{display:flex;align-items:center;gap:11px;--plot-color:#fdd253}
+.plot-title h3{font:700 19px/1.25 DM,Arial,sans-serif;letter-spacing:-.02em}
+.plot-title span{font-size:15px;color:#425443;margin-left:auto}
+.plot-values{display:grid;grid-template-columns:44% 56%;margin-top:17px}
+.plot-values p{display:flex;flex-direction:column;justify-content:space-between}
+.plot-values p{font-size:14px;font-weight:510;color:#435244}
+.plot-values p+p{padding-left:clamp(16px,2.1vw,32px);border-left:1px solid #14392b36}
+.plot-values strong{display:block;font:540 clamp(25px,2.22vw,35px)/1.1 var(--serif);color:var(--forest);margin-top:5px;letter-spacing:-.04em}
+.farm-date{font-size:13px;color:#566454;margin-top:11px}
+.farm-data .btn{margin-top:28px}
+@media(min-width:921px) and (max-width:1150px){
+  nav{gap:17px;font-size:14px}
+  .brand{font-size:33px}
+  .contact{padding-inline:16px;font-size:14px}
+  .farm-layout{grid-template-columns:44% 52%;column-gap:4%}
+}
+@media(max-width:920px){
+  .farm-layout{grid-template-columns:46% 50%;column-gap:4%}
+  .farm h2{font-size:clamp(32px,4.4vw,38px)}
+  .farm-photo button{font-size:14px;padding:7px 12px;min-height:34px;gap:6px}
+  .plot-values p{font-size:13px}
+  .farm-data .btn{font-size:15px;min-height:52px;padding-inline:20px;gap:10px}
+}
+@media(max-width:740px){
+  .farm .farm-layout{display:block;max-width:510px;padding-block:36px 48px}
+  .farm h2{font-size:clamp(32px,9.7vw,46px)}
+  .farm-copy{margin:16px 0 20px;line-height:1.47}
+  .farm-photo{border-radius:18px}
+  .farm-name{font-size:12px;padding:8px 10px;gap:5px}
+  .farm-figure figcaption{font-size:13px;margin-top:10px;text-wrap:balance}
+  .farm-data{margin-top:14px}
+  #plot-result{padding:14px 0 16px}
+  .plot-values{margin-top:12px}
+  .plot-title span{font-size:14px}
+  .plot-values p+p{padding-left:11px}
+  .plot-values strong{font-size:clamp(23px,6.4vw,30px)}
+  .farm-data .btn{width:100%;margin-top:23px}
+}
 .try{background:var(--forest);color:var(--paper)}
 .try h2{color:inherit}
 .try .kicker{color:#efbb67}

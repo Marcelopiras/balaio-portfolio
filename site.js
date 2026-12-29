@@ -42,6 +42,29 @@ function highlight() {
 addEventListener('scroll',highlight,{passive:true})
 highlight()
 
+// Relatórios → Talhões, de 1 a 11/12/2026 no Sítio Boa Vista do simulador.
+const demoPlots = {
+  alto: ['Catuaí · 4,09 ha', '12 balaios', 'R$ 58,75'],
+  baixada: ['Mundo Novo · 4,52 ha', '10 balaios', 'R$ 68,60'],
+  lagoa: ['Arara · 3,47 ha', '6 balaios', 'R$ 34,57']
+}
+const plotButtons = [...document.querySelectorAll('.farm-photo button')]
+const plotShapes = [...document.querySelectorAll('.farm-areas polygon')]
+function selectPlot(id) {
+  const selected = plotButtons.find(button => button.dataset.plot === id)
+  const [variety, harvest, labor] = demoPlots[id]
+  plotButtons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)))
+  plotShapes.forEach(shape => shape.classList.toggle('selected', shape.dataset.area === id))
+  one('.plot-title').style.setProperty('--plot-color', getComputedStyle(selected).getPropertyValue('--plot-color'))
+  one('.plot-title h3').textContent = selected.textContent
+  one('.plot-title span').textContent = variety
+  one('#harvest').textContent = harvest
+  one('#labor').textContent = labor
+}
+plotButtons.forEach(button => button.onclick = () => selectPlot(button.dataset.plot))
+plotShapes.forEach(shape => shape.onclick = () => selectPlot(shape.dataset.area))
+selectPlot('alto')
+
 const features = [...document.querySelectorAll('.steps details')]
 const screens = ['colheita','presenca','acerto','sem-sinal']
 const image = one('.stage img')

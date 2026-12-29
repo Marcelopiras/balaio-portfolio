@@ -23,8 +23,8 @@
   <link rel="icon" href="demo/balaio-logo.png">
   <link rel="preload" as="image" href="assets/gravura.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=398">
-  <script defer src="site.js?v=398"></script>
+  <link rel="stylesheet" href="site.css?v=propriedade-1">
+  <script defer src="site.js?v=propriedade-1"></script>
 </head>
 <body id="inicio">
 <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -34,6 +34,7 @@
   </symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5l7 7-7 7"/></symbol>
   <symbol id="north" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="map" viewBox="0 0 32 32"><path d="m3 8 8-4 10 4 8-4v20l-8 4-10-4-8 4zM11 4v20M21 8v20"/></symbol>
   <symbol id="sun" viewBox="0 0 36 28"><path d="M2 21h32M8 26h20M9 21a9 9 0 0 1 18 0M18 2v5M6 8l3 3m21-3-3 3M1 15l3 1m31-1-3 1"/></symbol>
   <symbol id="basket" viewBox="0 0 40 40"><path d="M5 19h30l-4 15H9zM3 15h34v4H3zM13 19l2 15m12-15-2 15m-5-15v15M7 26h26M7 15a5 5 0 0 1 8-4 5 5 0 0 1 9-1 6 6 0 0 1 9 5M22 8c2-5 5-6 11-6-1 4-4 7-9 7M18 8q-2-5-8-5 1 4 5 6"/></symbol>
   <symbol id="people" viewBox="0 0 40 40"><circle cx="16" cy="13" r="6"/><path d="M4 33v-3a9 9 0 0 1 9-8h6a9 9 0 0 1 9 8v3M26 7a6 6 0 0 1 0 12m3 4q7 1 7 9"/></symbol>
@@ -49,6 +50,7 @@
     <nav aria-label="Principal" id="nav">
       <a href="#inicio" aria-current="location">Início</a>
       <a href="#recursos">Funcionalidades</a>
+      <a href="#minha-propriedade">Minha propriedade</a>
       <a href="#simulador">Simulador</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
@@ -114,6 +116,41 @@
         <img src="assets/telas/colheita.webp" alt="Registro de colheita no aplicativo" loading="lazy" width="780" height="1688">
       </div></div>
       <span class="caption">Aplicativo Balaio · Dados fictícios</span>
+    </div>
+  </section>
+  <section id="minha-propriedade" class="farm" aria-labelledby="farm-heading">
+    <div class="wrap space farm-layout">
+      <div class="farm-intro">
+        <p class="kicker"><svg aria-hidden="true"><use href="#map"/></svg>Minha propriedade</p>
+        <h2 id="farm-heading">Sua lavoura,<br>talhão por <em>talhão.</em></h2>
+        <p class="farm-copy">Marque os talhões no mapa e registre as colheitas e diárias de cada área. Compare a produção e o custo da mão de obra por hectare.</p>
+      </div>
+      <figure class="farm-figure">
+        <div class="farm-photo" role="group" aria-label="Talhões do Sítio Boa Vista" aria-describedby="farm-hint">
+          <img src="assets/telas/minha-propriedade.webp" alt="Vista aérea da lavoura com a divisa da propriedade e três talhões demarcados." width="1296" height="1116" loading="lazy">
+          <span class="farm-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sítio Boa Vista</span>
+          <svg class="farm-areas" aria-hidden="true" viewBox="0 92 720 620">
+            <polygon data-area="alto" points="85,252 140,202 180,151 223,205 265,243 282,291 218,415 129,334 92,318"/>
+            <polygon data-area="baixada" points="159,589 223,437 299,307 370,319 431,387 405,423 366,449 344,442 319,476 284,481 270,532 243,543 217,606"/>
+            <polygon data-area="lagoa" points="252,614 283,530 345,510 378,462 420,432 448,440 468,435 475,506 445,533 412,551 395,598 404,612 364,623 356,654"/>
+          </svg>
+          <button type="button" data-plot="alto" aria-controls="plot-result" aria-pressed="true">Alto</button>
+          <button type="button" data-plot="baixada" aria-controls="plot-result" aria-pressed="false">Baixada</button>
+          <button type="button" data-plot="lagoa" aria-controls="plot-result" aria-pressed="false">Lagoa</button>
+        </div>
+        <figcaption id="farm-hint">Selecione um talhão para ver os resultados.</figcaption>
+      </figure>
+      <div class="farm-data">
+        <div id="plot-result" aria-live="polite" aria-atomic="true">
+          <div class="plot-title"><h3>Alto</h3><span>Catuaí · 4,09 ha</span></div>
+          <div class="plot-values">
+            <p>Produção<strong id="harvest">12 balaios</strong></p>
+            <p>Mão de obra por hectare<strong id="labor">R$ 58,75</strong></p>
+          </div>
+        </div>
+        <p class="farm-date">Dados fictícios de 1 a 11 de dezembro de 2026.</p>
+        <a class="btn green" href="simulador.html#mapa">Explorar mapa no simulador <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
     </div>
   </section>
   <section id="simulador" class="try">

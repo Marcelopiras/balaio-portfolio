@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://balaiocafeapp.com.br/sitemap.xml

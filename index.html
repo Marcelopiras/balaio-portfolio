@@ -1,395 +1,185 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Acompanhe um dia de colheita de café. Experimente o Balaio com dados fictícios e veja quanto cada pessoa colheu, o custo por talhão e o valor a pagar.">
-<link rel="icon" type="image/png" href="demo/balaio-logo.png">
-<title>Balaio | Gestão da safra de café</title>
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Balaio">
-<meta property="og:title" content="Balaio | Gestão da safra de café">
-<meta property="og:description" content="Acompanhe um dia de colheita de café. Experimente o Balaio com dados fictícios e veja quanto cada pessoa colheu, o custo por talhão e o valor a pagar.">
-<meta property="og:url" content="https://marcelopiras.github.io/balaio-portfolio/">
-<meta property="og:image" content="https://marcelopiras.github.io/balaio-portfolio/balaio-capa-compartilhamento.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Balaio em aquarela com frutos maduros de café e um cafezal ao fundo">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Balaio | Gestão da safra de café">
-<meta name="twitter:description" content="Acompanhe um dia de colheita de café. Experimente o Balaio com dados fictícios e veja quanto cada pessoa colheu, o custo por talhão e o valor a pagar.">
-<meta name="twitter:image" content="https://marcelopiras.github.io/balaio-portfolio/balaio-capa-compartilhamento.jpg">
-<link rel="stylesheet" href="site.css?v=326">
-<link rel="stylesheet" href="telas.css?v=326">
-<link rel="stylesheet" href="estatisticas.css">
-<link rel="stylesheet" href="colheita.css?v=20261216b">
-<script defer src="colheita.js?v=20261216b"></script>
-<script defer src="estatisticas.js"></script>
-<script defer src="telas.js?v=326"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f1">
+  <link rel="canonical" href="https://balaiocafeapp.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Balaio">
+  <meta property="og:title" content="Balaio • Gestão da colheita de café">
+  <meta property="og:description" content="Da lavoura ao acerto, tudo no seu Balaio. Experimente uma safra de exemplo pelo celular, sem cadastro.">
+  <meta property="og:url" content="https://balaiocafeapp.com.br/">
+  <meta property="og:image" content="https://balaiocafeapp.com.br/assets/balaio.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Balaio com a tela de produção da semana sobre uma gravura da colheita de café">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Registre a colheita de café, acompanhe a equipe e confira os acertos pelo celular. Experimente o Balaio em uma safra de exemplo, sem cadastro.">
+  <title>Balaio • Gestão da colheita de café</title>
+  <link rel="icon" href="demo/balaio-logo.png">
+  <link rel="preload" as="image" href="assets/gravura.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces.woff2" crossorigin>
+  <link rel="stylesheet" href="site.css?v=398">
+  <script defer src="site.js?v=398"></script>
 </head>
-<body id="top" class="balaio-site">
-<header class="site-header">
-  <div class="site-width">
-    <a class="site-brand" href="#top">
-    <svg viewBox="0 0 116 131" width="34" height="39" fill="currentColor" aria-hidden="true">
-      <path d="M8 109C-19 51 58-18 94 5Q99 9 92 14C83 20 83 36 68 49C53 63 38 68 30 87C25 100 16 122 8 109Z"/>
-      <path d="M108 19C135 74 61 146 25 127Q19 123 26 117C36 109 35 98 46 84C56 71 71 68 84 48C95 31 97 6 108 19Z"/>
-    </svg>Balaio
-  </a>
-    <button class="site-menu" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-    <nav id="site-nav" aria-label="Navegação principal">
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#como">Como funciona</a>
-      <a href="#dia">Um dia na lavoura</a>
+<body id="inicio">
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="bean" viewBox="0 0 116 131" fill="currentColor" stroke="none">
+    <path d="M8 109C-19 51 58-18 94 5Q99 9 92 14C83 20 83 36 68 49C53 63 38 68 30 87C25 100 16 122 8 109Z"/>
+    <path d="M108 19C135 74 61 146 25 127Q19 123 26 117C36 109 35 98 46 84C56 71 71 68 84 48C95 31 97 6 108 19Z"/>
+  </symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="north" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="sun" viewBox="0 0 36 28"><path d="M2 21h32M8 26h20M9 21a9 9 0 0 1 18 0M18 2v5M6 8l3 3m21-3-3 3M1 15l3 1m31-1-3 1"/></symbol>
+  <symbol id="basket" viewBox="0 0 40 40"><path d="M5 19h30l-4 15H9zM3 15h34v4H3zM13 19l2 15m12-15-2 15m-5-15v15M7 26h26M7 15a5 5 0 0 1 8-4 5 5 0 0 1 9-1 6 6 0 0 1 9 5M22 8c2-5 5-6 11-6-1 4-4 7-9 7M18 8q-2-5-8-5 1 4 5 6"/></symbol>
+  <symbol id="people" viewBox="0 0 40 40"><circle cx="16" cy="13" r="6"/><path d="M4 33v-3a9 9 0 0 1 9-8h6a9 9 0 0 1 9 8v3M26 7a6 6 0 0 1 0 12m3 4q7 1 7 9"/></symbol>
+  <symbol id="receipt" viewBox="0 0 40 40"><path d="M9 35V5l4 2 4-2 4 2 4-2 4 2 3-2v30l-4-2-4 2-4-2-4 2-4-2zM15 14h11m-11 5h6m-6 6 3 3 7-7"/></symbol>
+  <symbol id="offline" viewBox="0 0 40 40"><path d="M3 14q2-2 6-4m6-2q12-2 22 6M8 20q3-3 7-4m6-1q6 0 11 5m-19 6q4-4 9-3M5 4l30 31"/><circle cx="20" cy="31" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+</svg>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#inicio" aria-label="Balaio, início"><svg aria-hidden="true"><use href="#bean"/></svg>Balaio</a>
+    <nav aria-label="Principal" id="nav">
+      <a href="#inicio" aria-current="location">Início</a>
+      <a href="#recursos">Funcionalidades</a>
+      <a href="#simulador">Simulador</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="site-action site-demo-link button" href="simulador.html?v=326">Simulador <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a class="btn green contact" href="#contato">Fale conosco <svg aria-hidden="true"><use href="#north"/></svg></a>
+    <button class="menu" aria-expanded="false" aria-label="Abrir menu" aria-controls="nav"><svg aria-hidden="true"><use href="#menu"/></svg></button>
   </div>
 </header>
-<main>
-  <section class="site-hero" aria-labelledby="site-title">
-    <img src="lavoura-balaio.webp" width="1983" height="793" fetchpriority="high" alt="" class="site-landscape">
-    <div class="site-width">
-      <p class="site-kicker"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21Q7 12 16 9M6 16C1 3 15 7 21 3q0 17-13 15"/></svg> Gestão da safra de café</p>
-      <h1 id="site-title">Sua colheita<br><em>sempre em dia.</em></h1>
-      <p class="site-intro">Anote os balaios mesmo sem sinal, confira quanto pagar a cada pessoa e compare os custos por talhão.</p>
-      <div class="site-actions">
-        <a class="site-action button" href="simulador.html?v=326"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke-width="1"/></svg> Abrir simulador</a>
-        <a class="site-action site-secondary" href="#como-funciona">Ver telas do app <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="kicker"><svg aria-hidden="true"><use href="#sun"/></svg>Gestão da colheita de café</p>
+      <h1 id="titulo">Da lavoura<br> ao acerto, tudo<br> no seu <em>Balaio.</em></h1>
+      <p class="lead">Registre a colheita, acompanhe sua equipe e confira o que pagar a cada apanhador, direto do celular.</p>
+      <div class="actions">
+        <a class="btn green" href="simulador.html">Abrir simulador <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="watch" href="#recursos" id="tour"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M7 4.8q0-1.4 1.4-.6l12 7q1.3.8 0 1.6l-12 7q-1.4.8-1.4-.6Z"/></svg></span>Ver como funciona</a>
       </div>
-      <p class="site-note">Em testes · Sem cadastro · Dados fictícios</p>
+    </div>
+    <a class="hero-device phone" href="simulador.html" aria-label="Abrir o simulador na tela de início">
+      <div class="screen">
+        <span class="device-bar" aria-hidden="true">9:41 <i></i><svg viewBox="0 0 42 14"><path d="M1 11v-1m4 1V7m4 4V4m4 7V1M19 5q4-4 9 0m-7 3q2-2 5 0m-3 3h.5"/><rect x="31" y="4" width="9" height="6" rx="1"/></svg></span>
+        <img src="assets/telas/inicio.webp" alt="Tela inicial do Balaio com a produção da semana" width="780" height="1688" fetchpriority="high">
+      </div>
+    </a>
+  </section>
+  <section class="benefits" aria-label="O que o Balaio faz">
+    <div class="wrap">
+      <a href="#recursos" data-choose="0"><svg aria-hidden="true"><use href="#basket"/></svg><span><b>Colheita</b>Balaios por apanhador</span></a>
+      <a href="#recursos" data-choose="1"><svg aria-hidden="true"><use href="#people"/></svg><span><b>Equipe</b>Presenças e diárias</span></a>
+      <a href="#recursos" data-choose="2"><svg aria-hidden="true"><use href="#receipt"/></svg><span><b>Acertos</b>Vales e pagamentos</span></a>
+      <a href="#recursos" data-choose="3"><svg aria-hidden="true"><use href="#offline"/></svg><span><b>Modo offline</b>Registros sem sinal</span></a>
     </div>
   </section>
-  <section class="site-features site-width" id="funcionalidades" aria-labelledby="site-features-title">
-    <h2 id="site-features-title">Do campo ao acerto</h2>
-    <div class="site-options">
-      <a href="#como-funciona" data-screen="sem-sinal">
-        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 20 20M8 5a20 20 0 0 1 14 3M2 8l2-1M12 10q4 0 7 2M5 12l3-1m0 5q4-3 8 0m-4 4h.01"/></svg></span>
-        <h3>Colheita sem sinal</h3>
-        <p>Registre no campo e confira o envio quando a internet voltar.</p>
-      </a>
-      <a href="#como-funciona" data-screen="voz">
-        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></svg></span>
-        <h3>Colheita por voz</h3>
-        <p>Com internet, diga o nome, os balaios e o talhão. Revise antes de salvar.</p>
-      </a>
-      <a href="#como-funciona" data-screen="conferencia">
-        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22V2l3.5 2L12 2l3.5 2L19 2v20l-3.5-2-3.5 2-3.5-2ZM14.5 9.5c-.8-2.1-5-1.7-5 .5 0 2.6 5 1.4 5 4 0 2-4.3 2.6-5 .5M12 7v1m0 8v1"/></svg></span>
-        <h3>Acertos e vales</h3>
-        <p>Confira balaios, diárias e vales autorizados antes de pagar.</p>
-      </a>
-      <a href="#como-funciona" data-screen="custos">
-        <span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-4m5 4V9m5 7V5"/></svg></span>
-        <h3>Custo por talhão</h3>
-        <p>Veja quanto a panha e as diárias custaram em cada área.</p>
-      </a>
+  <section id="recursos" class="wrap features space">
+    <div class="copy">
+      <p class="kicker">Funcionalidades</p>
+      <h2>A rotina da safra <br>na palma da mão.</h2>
+      <div class="steps">
+        <details open name="passos">
+          <summary>Registre a produção</summary>
+          <p>Escolha o apanhador, informe os balaios e indique o talhão. Confira a produção de cada dia e o total da semana.</p>
+          <a class="link" href="simulador.html#colheita">Simular uma colheita <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+        <details name="passos">
+          <summary>Organize a equipe</summary>
+          <p>Veja quem trabalhou, marque as folgas e registre as diárias. A presença fica separada da quantidade colhida.</p>
+          <a class="link" href="simulador.html#presenca">Marcar presença <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+        <details name="passos">
+          <summary>Confira antes de pagar</summary>
+          <p>Selecione os dias de cada pessoa e confira a produção, os vales autorizados e o valor líquido. Depois de pagar, registre o pagamento e consulte o comprovante.</p>
+          <a class="link" href="simulador.html#ana">Conferir o acerto da Ana <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+        <details name="passos">
+          <summary>Trabalhe sem sinal</summary>
+          <p>Prepare o celular com internet antes de sair. No campo, digite as colheitas, as diárias e as presenças. Ao se reconectar, confira a fila de envio no mesmo aparelho.</p>
+          <a class="link" href="simulador.html#sem-sinal">Testar sem sinal <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+      </div>
     </div>
-    <a href="#como-funciona" data-screen="comparacao" class="site-comparison">Quanto custou cada balaio? <strong>Compare duas safras →</strong></a>
+    <div class="stage">
+      <div class="phone"><div class="screen">
+        <img src="assets/telas/colheita.webp" alt="Registro de colheita no aplicativo" loading="lazy" width="780" height="1688">
+      </div></div>
+      <span class="caption">Aplicativo Balaio · Dados fictícios</span>
+    </div>
   </section>
-<div id="como-funciona" class="site-demo">
-<div id="como">
-<section id="telas" tabindex="-1" class="section wrap" aria-labelledby="telas-title">
-  <div class="screen-copy">
-    <p class="kicker">Como funciona</p>
-    <h2 id="telas-title">Telas do Balaio</h2>
-    <div class="shortcuts" role="group" aria-label="Destaques">
-      <button type="button" data-shot="inicio" aria-pressed="true">Início</button>
-      <button type="button" data-shot="sem-sinal" aria-pressed="false">Sem sinal</button>
-      <button type="button" data-shot="voz" aria-pressed="false">Por voz</button>
-      <button type="button" data-shot="conferencia" aria-pressed="false">Acertos</button>
-      <button type="button" data-shot="custos" aria-pressed="false">Talhões</button>
-      <button type="button" data-shot="safra" aria-pressed="false">Safras</button>
-    </div>
-    <div class="screen-label"><label for="screen-picker">Escolha uma tela</label><span id="screen-count">1 de 35</span></div>
-    <div class="screen-controls">
-      <button type="button" aria-label="Tela anterior" data-step="-1">←</button>
-      <select id="screen-picker">
-        <optgroup label="Produção e safras">
-          <option value="inicio" selected data-route="inicio" data-description="Veja os 6 balaios de hoje e os 28 da semana. Toque em Hoje para conferir as entregas ou em Safras para acompanhar o ciclo inteiro.">Início do produtor</option>
-          <option value="safra" data-route="safra" data-description="A safra chegou a 35 dos 45 balaios previstos. Confira os custos de novembro e dezembro e veja a produção de cada talhão.">Painel da safra</option>
-          <option value="comparacao" data-route="comparacao" data-description="A produção passou de 28 para 35 balaios e o custo por balaio caiu de R$ 30,00 para R$ 26,29. Compare a propriedade inteira ou escolha um talhão.">Comparar safras</option>
-          <option value="movimentos" data-route="movimentos" data-description="Registre uma despesa ou dê entrada em um lote de café beneficiado. Simule a venda de parte do lote e confira o estoque restante.">Despesas, estoque e vendas</option>
-        </optgroup>
-        <optgroup label="Equipe e operações">
-          <option value="menu" data-route="menu" data-description="Encontre os atalhos da propriedade, os avisos e as opções de acesso.">Menu</option>
-          <option value="equipe" data-route="equipe" data-description="Consulte a equipe da propriedade e abra o cadastro de cada pessoa.">Apanhadores</option>
-          <option value="presenca" data-route="presenca" data-description="Abra o nome de Pedro, marque “Trabalhou” e salve a presença. Você pode corrigir a marcação sem alterar a produção ou o acerto.">Registro de presença</option>
-          <option value="motivo" data-route="motivo" data-description="Abra Pedro em 08/12 e marque Folga. Como há uma diária, o Balaio pede uma justificativa antes de salvar.">Presença e trabalho no dia</option>
-          <option value="colheita" data-route="colheita" data-description="Busque por nome ou apelido, escolha quem colheu e informe os balaios. O talhão é opcional.">Registro de colheita</option>
-          <option value="voz" data-route="voz" data-description="Revise os 2,5 balaios de Ana no talhão Alto. O simulador usa uma frase escrita, sem ligar o microfone.">Colheita por voz</option>
-          <option value="sem-sinal" data-route="sem-sinal" data-description="Registre dois balaios para João e simule a volta do sinal para conferir a fila de envio.">Colheita sem sinal</option>
-          <option value="servicos" data-route="servicos" data-description="Confira a roçada e a limpeza do terreiro na agenda de Pedro. Para registrar uma diária, escolha Adicionar serviço.">Diárias e serviços</option>
-          <option value="servico" data-route="servico" data-description="Procure Pedrinho, selecione Pedro Alves e descreva o serviço. A diária combinada é de R$ 110.">Adicionar serviço</option>
-          <option value="volume" data-route="volume" data-description="Escolha Pedro em 08/12 e informe 2,5 balaios. A produção aumenta e a diária continua em R$ 110.">Balaios da diária</option>
-          <option value="vales" data-route="vales" data-description="Consulte os vales da equipe e experimente registrar um valor fictício.">Vales</option>
-          <option value="acertos" data-route="acertos" data-description="Abra um nome para conferir o trabalho por dia ou toque em Selecionar para acertar várias pessoas.">Acertos</option>
-          <option value="acerto" data-route="ana" data-description="Marque 11/12 para Ana. Dos R$ 60 de produção, o desconto do vale deixa R$ 45 a pagar.">Acerto por produção</option>
-          <option value="diarias" data-route="diarias" data-description="Marque 08/12 para conferir uma diária de R$ 110. Inclua 10/12 para ver o total de R$ 220.">Acerto por diária</option>
-          <option value="conferencia" data-route="ana" data-description="Para Ana, marque apenas 11/12 e toque em “Conferir acerto”. Os três balaios somam R$ 60. Com o vale de R$ 15, restam R$ 45 a pagar.">Conferência do acerto</option>
-          <option value="pagar" data-route="pagar" data-description="Consulte o saldo de João e escolha quais pagamentos deseja registrar.">A pagar</option>
-          <option value="pagamento" data-route="pagamento" data-description="Marque João e toque em Registrar pagamento. Confira os R$ 80, a data e a forma de pagamento antes de confirmar.">Registrar pagamento</option>
-          <option value="quitados" data-route="quitados" data-description="Abra o acerto de Rosa para consultar os valores já pagos.">Quitados</option>
-          <option value="extrato" data-route="extrato" data-description="Em O que foi feito, confira os três balaios de Rosa a R$ 20 cada e o pagamento de R$ 60 por Pix.">Extrato do período</option>
-          <option value="complemento" data-route="complemento" data-description="Digite 2 balaios e toque em Conferir complemento. Os R$ 40 ficam separados dos R$ 60 que Rosa já recebeu.">Acerto complementar</option>
-          <option value="comprovante" data-route="quitados" data-description="A imagem mostra o pagamento de Ana. Para experimentar, abra o acerto de Rosa em Quitados e escolha Comprovante digital.">Comprovante digital</option>
-          <option value="producao" data-route="relatorios" data-description="Escolha Esta semana para ver como os 28 balaios se distribuem entre os apanhadores.">Relatório de produção</option>
-          <option value="produtividade" data-route="relatorios" data-description="Abra a conferência de dias trabalhados e produtividade para comparar as médias por pessoa.">Produtividade</option>
-          <option value="frequencia" data-route="frequencia" data-description="Consulte as presenças por pessoa e por dia no período selecionado.">Relatório de presenças</option>
-          <option value="custos" data-route="talhoes" data-description="Na Baixada, a panha custou R$ 200 e a roçada, R$ 110. Encontre o total de R$ 310 no relatório e compare com os outros talhões.">Mão de obra por talhão</option>
-          <option value="propriedade" data-route="mapa" data-description="Selecione Baixada para ver a área estimada, a variedade de café e o número de pés.">Mapa da propriedade</option>
-          <option value="talhoes" data-route="mapa" data-description="Confira os dados de Alto, Baixada e Lagoa na propriedade de exemplo.">Lista de talhões</option>
-          <option value="mercado" data-route="mercado" data-description="Alterne entre Arábica e Conilon e compare períodos. As cotações são fictícias.">Mercado do café</option>
-          <option value="avisos" data-route="avisos" data-description="Consulte os lembretes da equipe e a situação dos registros que aguardam envio.">Avisos</option>
-          <option value="offline" data-route="offline" data-description="Confira como preparar o acesso no aparelho antes de ir para a lavoura. A preparação é simulada.">Acesso offline</option>
-          <option value="configuracoes" data-route="configuracoes" data-description="Explore as preferências e os lembretes. No celular, consulte o guia de instalação do aplicativo. O simulador funciona apenas no navegador.">Configurações</option>
-        </optgroup>
-      </select>
-      <button type="button" aria-label="Próxima tela" data-step="1">→</button>
-    </div>
-    <p id="screen-description" aria-live="polite">Veja os 6 balaios de hoje e os 28 da semana. Toque em Hoje para conferir as entregas ou em Safras para acompanhar o ciclo inteiro.</p>
-    <a class="button site-action" href="simulador.html?v=326&amp;tela=inicio&amp;modo=celular#inicio">Abrir no simulador →</a>
-  </div>
-  <figure>
-    <div class="screen-devices" role="group" aria-label="Visualização">
-      <button type="button" aria-pressed="true" data-device="celular">Celular</button>
-      <button type="button" aria-pressed="false" data-device="pc">Computador</button>
-    </div>
-    <a class="ampliar" href="telas/inicio.jpg?v=326" aria-label="Ampliar início do produtor no celular"><span><img src="telas/inicio.jpg?v=326" alt="Início do produtor no celular" loading="lazy"></span>Ampliar imagem</a>
-    <figcaption>Simulador · Dados fictícios<span class="credit" hidden><br>Kauaʻi · USDA-FSA / NAIP, via NOAA · 11/02/2022</span></figcaption>
-  </figure>
-</section>
-</div>
-</div>
-<section class="section" id="dia" aria-labelledby="dia-titulo">
-  <div class="wrap">
-    <p class="kicker">Sítio Boa Vista · 11 de dezembro</p>
-    <h2 id="dia-titulo">Um dia na lavoura</h2>
-    <p class="day-intro" hidden><strong>Toque na fazenda</strong> para ver o dia passar ou escolha um horário.</p>
-    <div class="day-times" role="tablist" aria-label="Horários da colheita" hidden>
-      <button type="button" role="tab" id="hora-equipe" aria-controls="dia-equipe">
-        <time datetime="06:30">06h30</time><span>Presença</span>
-      </button>
-      <button type="button" role="tab" id="hora-panha" aria-controls="dia-panha">
-        <time datetime="11:00">11h00</time><span>Colheita</span>
-      </button>
-      <button type="button" role="tab" id="hora-sinal" aria-controls="dia-sinal">
-        <time datetime="14:00">14h00</time><span>Sem sinal</span>
-      </button>
-      <button type="button" role="tab" id="hora-custo" aria-controls="dia-custo">
-        <time datetime="17:00">17h00</time><span>Talhões</span>
-      </button>
-      <button type="button" role="tab" id="hora-acerto" aria-controls="dia-acerto">
-        <time datetime="18:00">18h00</time><span>Acerto</span>
-      </button>
-    </div>
-    <div class="day-scene" data-period="equipe">
-      <div class="day-view">
-      <svg class="day-farm" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="field-sky" x2="0" y2="1">
-            <stop stop-color="var(--sky)"/><stop offset=".55" stop-color="var(--light)"/>
-          </linearGradient>
-          <linearGradient id="field-slope" x2="0.3" y2="1">
-            <stop stop-color="#829455"/><stop offset="1" stop-color="#1d4938"/>
-          </linearGradient>
-          <pattern id="field-rows" width="19" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(29)">
-            <path d="M4 -1V21" stroke="#ecce89" stroke-width="7" opacity=".6"/>
-          </pattern>
-          <filter id="field-grain">
-            <feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/>
-          </filter>
-          <g id="field-tree">
-            <path d="M-3 0L-1 -44H1L3 0" fill="#473c27"/>
-            <path d="M0 -12Q-21 -14 -14 -36Q-15 -48 -6 -58Q-4 -67 2 -66Q12 -64 14 -40Q24 -17 0 -12" fill="#294c37"/>
-            <path d="M-9 -24Q-19 -42 0 -65L-2 -38L-6 -43Z" fill="#7d8e48"/>
-          </g>
-          <g id="field-sprig">
-            <path d="M0 4Q11 -44 5 -110" stroke="#51382c" stroke-width="4" fill="none"/>
-            <path fill="#204733" d="M6 -96Q-34 -112 -35 -147Q-4 -139 6 -96M6 -93Q18 -136 61 -131Q45 -93 6 -93M7 -72Q-41 -104 -60 -84Q-33 -50 7 -72M7 -53Q36 -100 76 -85Q56 -49 7 -53M5 -26Q-43 -70 -70 -41Q-46 -12 5 -26M5 -20Q39 -53 66 -25Q36 -3 5 -20"/>
-            <path fill="none" stroke="#96a455" stroke-width="1.7" d="M-27 -136L7 -95L51 -127M-49 -82L7 -72M7 -53L64 -82M-59 -41L4 -26L53 -26"/>
-            <g fill="#bc492e" stroke="#792919" stroke-width="1.5">
-              <circle cx="1" cy="-74" r="7"/><circle cx="13" cy="-71" r="7"/><circle cx="3" cy="-62" r="7"/>
-              <circle cx="-5" cy="-39" r="7"/><circle cx="7" cy="-40" r="8"/><circle cx="16" cy="-31" r="7"/>
-            </g>
-            <path d="M-1 -77l2 -1M12 -74h2M-8 -41l2 -1M4 -43h2M14 -34h2" stroke="#ffab61" stroke-linecap="round" stroke-width="3"/>
-          </g>
-        </defs>
-        <path fill="url(#field-sky)" d="M0 0H600V360H0Z"/>
-        <g class="day-sun" fill="#ffefb9">
-          <circle r="68" opacity=".15"/><circle r="47" opacity=".3"/><circle r="32"/>
-        </g>
-        <path d="M16 94Q60 89 77 90Q97 69 124 86Q135 80 153 91L211 94ZM360 57Q412 52 440 53Q457 36 482 50Q509 51 534 57Z" fill="#fff5d9" opacity=".55"/>
-        <path d="M215 82q7 -4 14 3q4 -9 13 -7M246 68q6 -2 10 3q4 -7 11 -5M214 60q4 -2 8 2q2 -5 7 -4" fill="none" stroke="#584939" stroke-width="2" stroke-linecap="round"/>
-        <path d="M0 156L98 115L133 126L233 95L332 128L382 113L429 133L521 102L600 125V280H0Z" fill="#716e64" opacity=".36"/>
-        <path d="M0 97Q120 121 221 163Q296 123 385 134Q476 161 600 106V296H0Z" fill="#6b806d" opacity=".78"/>
-        <path d="M0 211Q92 134 172 158T353 187Q483 143 600 131V360H0Z" fill="#98a364"/>
-        <path d="M0 211Q92 134 172 158T353 187Q483 143 600 131V360H0Z" fill="url(#field-rows)"/>
-        <path d="M0 157Q138 165 252 209Q392 176 600 206V360H0Z" fill="#596e37"/>
-        <use href="#field-tree" transform="translate(219 209) scale(.78)"/>
-        <use href="#field-tree" transform="translate(238 207) scale(1.1)"/>
-        <use href="#field-tree" transform="translate(395 201) scale(1.45)"/>
-        <use href="#field-tree" transform="translate(417 198) scale(.88)"/>
-        <g>
-          <path d="M258 171H368V209H258Z" fill="#f9dd9a"/>
-          <path d="M251 174L278 149H351L375 174Z" fill="#973e26"/>
-          <path d="M256 174L278 152L300 174V209H256Z" fill="#fff1c6"/>
-          <path d="M250 175L278 148L306 175" stroke="#642e1e" stroke-width="5" fill="none"/>
-          <path d="M273 207V184H285V207M280 163v6M311 183h9v12h-9M331 183h9v12h-9M351 183h9v12h-9" fill="#305345" stroke="#305345" stroke-width="2"/>
-          <path d="M326 152V137H335V152" fill="#b66139"/>
-        </g>
-        <path d="M0 229Q160 196 294 204Q452 173 600 185V360H0Z" fill="#d2aa65"/>
-        <path d="M0 201Q147 165 386 260Q449 284 600 292V360H0Z" fill="url(#field-slope)"/>
-        <path d="M600 185Q405 190 280 255Q164 313 135 360H600Z" fill="url(#field-slope)"/>
-        <g stroke="#d7bd6e" fill="none" stroke-width="7" opacity=".69">
-          <path d="M0 214Q159 181 342 229M0 238Q164 203 311 241M0 266Q172 227 271 261M0 299Q140 261 226 283M0 342Q99 308 177 317"/>
-          <path d="M198 360Q302 227 600 193M258 360Q365 239 600 208M335 360Q417 252 600 230M428 360Q498 271 600 258M519 360Q552 320 600 300"/>
-        </g>
-        <path d="M282 203Q382 210 276 240T91 360H160Q191 291 307 247T282 203" fill="#e9be78"/>
-        <use href="#field-sprig" transform="translate(96 379) rotate(-25) scale(1.1)"/>
-        <use href="#field-sprig" transform="translate(65 391) rotate(31) scale(.74)"/>
-        <use href="#field-sprig" transform="translate(506 399) rotate(-23) scale(.91)"/>
-        <use href="#field-sprig" transform="translate(521 383) rotate(23) scale(1.24)"/>
-        <path d="M0 0H600V360H0Z" fill="var(--tint)" opacity="var(--tone)"/>
-        <path d="M0 0H600V360H0Z" filter="url(#field-grain)" opacity=".16"/>
-      </svg>
-        <div class="day-controls" hidden>
-          <button type="button" class="day-back" aria-label="Horário anterior"><span aria-hidden="true">←</span></button>
-          <span class="day-count" role="status" aria-atomic="true"><span></span><span class="day-detail"></span></span>
-          <button type="button" class="day-next"><span class="day-action"></span> <span aria-hidden="true">→</span></button>
-        </div>
+  <section id="simulador" class="try">
+    <div class="wrap space">
+      <div>
+        <p class="kicker">Simulador interativo</p>
+        <h2>Quanto a Ana <br>tem a receber?</h2>
+        <p class="lead">No Sítio Boa Vista, Ana colheu três balaios no dia 11 de dezembro. Abra o exemplo, selecione esse dia e confira como o vale entra no acerto.</p>
+        <a class="btn gold" href="simulador.html#ana">Conferir no simulador <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="week-link" href="simulador.html#conjunto">Conferir os cinco dias da Ana juntos</a>
+        <small>Simulador v398 · Dados fictícios, sem cadastro.</small>
       </div>
-      <div class="day-copy">
-        <article id="dia-equipe">
-          <p class="kicker">06h30 · Presença</p>
-          <h3>Quem veio trabalhar hoje?</h3>
-          <p>Pedro chegou para a colheita. Abra o nome dele, marque <strong>Trabalhou</strong> e toque em <strong>Salvar presenças</strong>.</p>
-          <a class="button" href="simulador.html?v=326&amp;roteiro=1#presenca">Simular presença <span aria-hidden="true">→</span></a>
-          <a class="day-link" data-screen="presenca" href="#telas">Ver tela do app →</a>
-        </article>
-        <article id="dia-panha">
-          <p class="kicker">11h00 · Colheita</p>
-          <h3>Ana entrega dois balaios e meio</h3>
-          <p>Veja como conferir uma colheita ditada. A frase já vem escrita, sem usar o microfone. Confira o nome, a quantidade e o talhão antes de salvar.</p>
-          <a class="button" href="simulador.html?v=326&amp;roteiro=1#voz">Revisar no simulador <span aria-hidden="true">→</span></a>
-          <a class="day-link" data-screen="voz" href="#telas">Ver tela do app →</a>
-        </article>
-        <article id="dia-sinal">
-          <p class="kicker">14h00 · Sem sinal</p>
-          <h3>O sinal caiu. E a colheita?</h3>
-          <p>Registre os dois balaios de João. O lançamento fica na fila até a conexão voltar. Toque em <strong>Voltar ao sinal</strong> para simular o envio.</p>
-          <a class="button" href="simulador.html?v=326&amp;roteiro=1#sem-sinal">Simular sem sinal <span aria-hidden="true">→</span></a>
-          <a class="day-link" data-screen="sem-sinal" href="#telas">Ver tela do app →</a>
-        </article>
-        <article id="dia-custo">
-          <p class="kicker">17h00 · Talhões</p>
-          <h3>Quanto custou o trabalho na Baixada?</h3>
-          <p>Neste mês, a panha de 10 balaios custou R$&nbsp;200 e a roçada, R$&nbsp;110. Veja onde esses <strong>R$&nbsp;310</strong> aparecem no relatório.</p>
-          <a class="button" href="simulador.html?v=326&amp;roteiro=1#talhoes">Ver custos no simulador <span aria-hidden="true">→</span></a>
-          <a class="day-link" data-screen="custos" href="#telas">Ver tela do app →</a>
-        </article>
-        <article id="dia-acerto">
-          <p class="kicker">18h00 · Acerto</p>
-          <h3>Hora de acertar com Ana</h3>
-          <p>Marque só <strong>11/12</strong> nos detalhes de Ana. Os 3 balaios somam R$&nbsp;60. Com o vale de R$&nbsp;15, restam <strong>R$&nbsp;45</strong> a pagar.</p>
-          <a class="button" href="simulador.html?v=326&amp;roteiro=1#ana">Simular o acerto <span aria-hidden="true">→</span></a>
-          <a class="day-link" data-screen="conferencia" href="#telas">Ver tela do app →</a>
-        </article>
+      <article class="ticket">
+        <div class="ticket-head"><svg aria-hidden="true"><use href="#bean"/></svg> Acerto de exemplo</div>
+        <h3>Ana Souza</h3>
+        <p>Sítio Boa Vista · 11 de dezembro</p>
+        <dl>
+          <div><dt>3 balaios × R$ 20,00</dt><dd>R$ 60,00</dd></div>
+          <div><dt>Vale autorizado</dt><dd>− R$ 15,00</dd></div>
+          <div><dt>Valor a pagar</dt><dd>R$ 45,00</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+  <section class="wrap space faq" id="duvidas">
+    <div><p class="kicker">Dúvidas frequentes</p><h2>Antes de ir<br> para o campo</h2></div>
+    <div>
+      <details><summary>Posso experimentar sem criar uma conta?</summary><p>Sim. O <a href="simulador.html">simulador</a> já vem com uma equipe e uma safra fictícias. Você pode testar os lançamentos e usar “Recomeçar” para voltar aos exemplos iniciais.</p></details>
+      <details><summary>O que funciona sem internet?</summary><p>No aplicativo, com o aparelho preparado, você pode digitar colheitas, diárias e presenças sem sinal. Volte a ficar online para sincronizar e fechar acertos. No simulador, o botão “Simular sem sinal” permite ensaiar essa situação.</p></details>
+      <details><summary>Posso pagar por balaio e por diária?</summary><p>Sim. Registre a quantidade colhida para quem recebe por produção e a diária para quem recebe pelo dia. O aplicativo ajuda a conferir os valores de cada pessoa.</p></details>
+      <details><summary>O Balaio transfere o dinheiro?</summary><p>Não. O pagamento é feito por você, fora do aplicativo. No Balaio você registra o que pagou e guarda o histórico do acerto.</p></details>
+      <details><summary>Como faço para usar na minha propriedade?</summary><p>O Balaio está em fase de testes. <a href="#contato">Fale com a equipe</a> para saber sobre a participação de produtores e a disponibilidade na sua região.</p></details>
+    </div>
+  </section>
+  <section id="contato" class="talk">
+    <div class="wrap">
+      <div><p class="kicker">Fale conosco</p><h2>Vamos falar da sua safra?</h2>
+      <p>Conte como você organiza a colheita e tire suas dúvidas com a equipe do Balaio.</p></div>
+      <div class="channels">
+        <a class="btn green" href="mailto:balaio.cafe.app@gmail.com?subject=Quero%20conhecer%20o%20Balaio">balaio.cafe.app@gmail.com <svg aria-hidden="true"><use href="#north"/></svg></a>
+        <button type="button" class="copy-email" hidden>Copiar e-mail</button>
+        <span role="status"></span>
       </div>
     </div>
-    <p class="day-note">Cada tarefa usa seus próprios dados fictícios. O que você fizer em uma não altera as outras. No simulador, escolha <strong>Voltar ao dia</strong> para retomar o roteiro.</p>
-  </div>
-</section>
-<section class="site-faq site-width" id="duvidas" aria-labelledby="site-faq-title">
-  <h2 id="site-faq-title">Dúvidas frequentes</h2>
-  <details><summary>Preciso criar uma conta?</summary>
-    <p>O Balaio está em testes e a criação de contas ainda não está disponível ao público. Abra o simulador sem cadastro e use apenas dados fictícios.</p>
-  </details>
-  <details><summary>Como comparo duas safras?</summary>
-    <p>No Início, abra Safras e escolha “Comparar safras”. Confira o total de balaios, a produção por hectare e o custo por balaio. Você também pode escolher um talhão para acompanhar a mesma área nos dois ciclos.</p>
-  </details>
-  <details><summary>O simulador salva meus lançamentos?</summary>
-    <p>Os lançamentos ficam na memória da aba. Recarregue a página ou escolha “Recomeçar” para restaurar os exemplos. Cada tarefa começa com os próprios dados de teste.</p>
-  </details>
-  <details><summary>Como funciona sem internet?</summary>
-    <p>No aplicativo, prepare o celular com internet antes de ir a campo. Depois, você pode digitar as colheitas, registrar diárias e marcar presenças sem sinal. O ditado exige conexão e navegador compatível. No simulador, use “Simular sem sinal” e “Voltar ao sinal” para testar o envio de uma colheita.</p>
-  </details>
-  <details><summary>O simulador faz pagamentos de verdade?</summary>
-    <p>Não há movimentação de dinheiro. Os valores, nomes e comprovantes são exemplos para entender o acerto e não servem para pagar trabalhadores.</p>
-  </details>
-</section>
-<section id="inscricao" class="section prelaunch" aria-labelledby="join-title">
-  <div class="wrap">
-    <div class="join-info">
-      <p class="kicker light">Primeiros testes · Balaio</p>
-      <h2 id="join-title">Quer testar na sua lavoura?</h2>
-      <p>Estamos preparando os primeiros testes com produtores de café. Conte um pouco sobre a sua equipe. Quando houver vagas, poderemos entrar em contato.</p>
-      <p>Revise os dados e envie a mensagem pelo seu e-mail para concluir a inscrição. A inscrição não cria uma conta nem garante vaga.</p>
-      <div id="contato">
-        <h3>Fale com a gente</h3>
-        <div class="contact-links">
-          <a href="mailto:balaio.cafe.app@gmail.com">balaio.cafe.app@gmail.com</a>
-          <a class="contact-alt" href="https://www.instagram.com/balaiocafeapp/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-        </div>
-      </div>
-    </div>
-    <details class="join-box">
-      <summary>Quero participar dos testes</summary>
-      <form id="join-form" hidden>
-        <h3>Inscrição para os primeiros testes</h3>
-        <label>Seu nome
-          <input id="join-name" autocomplete="name" maxlength="80" required pattern=".*\S.*" placeholder="Nome e sobrenome">
-        </label>
-        <label>Município e estado
-          <input id="join-city" maxlength="90" required pattern=".*\S.*" placeholder="Ex. Três Pontas, MG">
-        </label>
-        <label>Quantos apanhadores trabalham na colheita?
-          <input id="join-team" autocomplete="off" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" title="Use apenas números, com até cinco dígitos." placeholder="Ex. 12" required>
-        </label>
-        <label>WhatsApp com DDD (opcional)
-          <input id="join-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="(00) 00000-0000" aria-describedby="join-channel">
-        </label>
-        <small id="join-channel">Se preferir receber o convite só por e-mail, deixe este campo em branco.</small>
-        <label class="join-consent"><input id="join-consent" type="checkbox" required>
-          Autorizo a equipe do Balaio a usar meus dados para entrar em contato sobre os testes por e-mail ou pelo WhatsApp informado.
-        </label>
-        <button type="submit" class="button">Revisar inscrição <span aria-hidden="true">→</span></button>
-      </form>
-      <div id="join-review" hidden>
-        <h3 tabindex="-1">Confira sua inscrição</h3>
-        <p>Falta enviar a mensagem para <strong>balaio.cafe.app@gmail.com</strong>. Abra seu e-mail e toque em <strong>Enviar</strong>.</p>
-        <label for="join-message">Mensagem para a equipe</label>
-        <textarea id="join-message" rows="10" readonly></textarea>
-        <button type="button" id="join-open" class="button">Abrir meu e-mail <span aria-hidden="true">↗</span></button>
-        <div class="join-tools">
-          <button type="button" id="join-edit">Editar dados</button>
-          <button type="button" id="join-copy">Copiar mensagem</button>
-        </div>
-        <p role="status" id="join-status">Se o e-mail não abrir, copie a mensagem e envie pelo serviço que preferir.</p>
-      </div>
-      <noscript>
-        <h3>Inscrição por e-mail</h3>
-        <p>Envie seu nome, município, estado e número de apanhadores. Inclua seu WhatsApp se desejar e diga que autoriza o contato sobre os testes.</p>
-        <a class="button" href="mailto:balaio.cafe.app@gmail.com?subject=Primeiros%20testes%20do%20Balaio">Escrever e-mail</a>
-      </noscript>
-    </details>
-  </div>
-</section>
+  </section>
 </main>
-<footer><div class="site-width"><a class="site-brand" href="#top">
-    <svg viewBox="0 0 116 131" width="34" height="39" fill="currentColor" aria-hidden="true">
-      <path d="M8 109C-19 51 58-18 94 5Q99 9 92 14C83 20 83 36 68 49C53 63 38 68 30 87C25 100 16 122 8 109Z"/>
-      <path d="M108 19C135 74 61 146 25 127Q19 123 26 117C36 109 35 98 46 84C56 71 71 68 84 48C95 31 97 6 108 19Z"/>
-    </svg>Balaio
-  </a>
-  <button type="button" id="cookies" hidden>Cookies</button>
-  <a href="#top">Voltar ao topo ↑</a>
-  <a class="site-action button" href="simulador.html?v=326">Abrir simulador <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<footer><div class="wrap">
+  <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#bean"/></svg>Balaio</a>
+  <a href="https://www.instagram.com/balaiocafeapp/" target="_blank" rel="noopener noreferrer">Instagram <svg aria-hidden="true"><use href="#north"/></svg></a>
+  <button type="button" id="privacy" hidden>Privacidade</button>
+  <a href="#inicio">Voltar ao topo ↑</a>
 </div></footer>
-<dialog id="zoom" aria-label="Tela ampliada do Balaio">
-  <form method="dialog"><button aria-label="Fechar imagem">Fechar ×</button></form>
-  <img alt=""><div class="map-credit" hidden></div>
+<dialog id="walk" aria-labelledby="walkTitle">
+  <button class="close" aria-label="Fechar apresentação"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div class="walk-body">
+    <div class="walk-screen"><img alt=""></div>
+    <div aria-live="polite">
+      <p class="kicker" id="step"></p><h2 id="walkTitle"></h2><p id="description"></p>
+      <div class="walk-actions"><button aria-label="Etapa anterior" id="prev"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button class="btn green" id="next">Próxima etapa</button><a href="simulador.html" class="btn green" hidden>Experimentar agora</a></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <button class="close" aria-label="Fechar"><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <h2 id="infoTitle">Privacidade</h2>
+  <p>Este site não pede cadastro e não usa ferramentas de análise de visitas. O simulador usa dados fictícios. Não informe dados reais de trabalhadores.</p>
+  <p>O link de e-mail abre seu aplicativo de mensagens. Você escolhe o que enviar à equipe. O Instagram tem suas próprias regras de privacidade.</p>
+  <p>Para falar sobre seus dados, escreva para <a href="mailto:balaio.cafe.app@gmail.com">balaio.cafe.app@gmail.com</a>.</p>
 </dialog>
 </body>
 </html>
